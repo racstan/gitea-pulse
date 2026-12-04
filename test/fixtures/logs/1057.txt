@@ -1,0 +1,81 @@
+2026-11-25T06:16:04.0155143Z 
+2026-11-25T06:16:04.0155224Z   git switch -c <new-branch-name>
+2026-11-25T06:16:04.0155311Z 
+2026-11-25T06:16:04.0155399Z Or undo this operation with:
+2026-11-25T06:16:04.0156611Z 
+2026-11-25T06:16:04.0158276Z   git switch -
+2026-11-25T06:16:04.0158390Z 
+2026-11-25T06:16:04.0159442Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-25T06:16:04.0160694Z 
+2026-11-25T06:16:04.0160853Z HEAD is now at 94b5951 Prose checks without AI: rule engine, quick checks in the Review panel, Autopilot hands findings to the craft pass
+2026-11-25T06:16:04.0167450Z ::endgroup::
+2026-11-25T06:16:04.0468358Z [command]/usr/bin/git log -1 --format=%H
+2026-11-25T06:16:04.0468960Z 94b5951b940400447b3e49516b63d1a5e8570b70
+2026-11-25T06:16:04.0474179Z ::remove-matcher owner=checkout-git::
+2026-11-25T06:16:04.0737727Z ::endgroup::
+2026-11-25T06:16:04.4071509Z ::group::Run Setup Node.js 22
+2026-11-25T06:16:04.4072209Z with:
+2026-11-25T06:16:04.4072362Z   node-version: 22
+2026-11-25T06:16:16.4628136Z Found in cache @ /opt/hostedtoolcache/node/22.23.4/x64
+2026-11-25T06:16:16.4636493Z (node:145) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-25T06:16:16.4637145Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-25T06:16:16.4637431Z ::group::Environment details
+2026-11-25T06:16:16.7444532Z node: v22.23.4
+2026-11-25T06:16:16.7445298Z npm: 10.9.9
+2026-11-25T06:16:16.7445453Z yarn: 
+2026-11-25T06:16:16.7445696Z ::endgroup::
+2026-11-25T06:16:16.7446083Z ##[add-matcher]/run/act/actions/e5877e7fc2f7e5000a2f22526584a2565cc2ae38cd26a9b1938dbca653b056cc/.github/tsc.json
+2026-11-25T06:16:16.7446495Z ##[add-matcher]/run/act/actions/e5877e7fc2f7e5000a2f22526584a2565cc2ae38cd26a9b1938dbca653b056cc/.github/eslint-stylish.json
+2026-11-25T06:16:16.7446816Z ##[add-matcher]/run/act/actions/e5877e7fc2f7e5000a2f22526584a2565cc2ae38cd26a9b1938dbca653b056cc/.github/eslint-compact.json
+2026-11-25T06:16:16.7601610Z ::endgroup::
+2026-11-25T06:16:17.0251653Z ::group::Run npm ci --no-audit --no-fund
+2026-11-25T06:16:17.0252052Z npm ci --no-audit --no-fund
+2026-11-25T06:16:17.0252186Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-11-25T06:16:17.0252318Z ::endgroup::
+2026-11-25T06:17:14.9623711Z npm error code ECONNRESET
+2026-11-25T06:17:14.9631856Z npm error network aborted
+2026-11-25T06:17:14.9632654Z npm error network This is a problem related to network connectivity.
+2026-11-25T06:17:14.9633110Z npm error network In most cases you are behind a proxy or have bad network settings.
+2026-11-25T06:17:14.9633262Z npm error network
+2026-11-25T06:17:14.9633344Z npm error network If you are behind a proxy, please make sure that the
+2026-11-25T06:17:14.9634034Z npm error network 'proxy' config is set properly.  See: 'npm help config'
+2026-11-25T06:17:14.9665437Z npm error A complete log of this run can be found in: /root/.npm/_logs/2026-11-25T06_16_17_154Z-debug-0.log
+2026-11-25T06:17:15.1420623Z   ❌  Failure - Main Install
+2026-11-25T06:17:15.2365453Z exitcode '1': failure
+2026-11-25T06:17:15.4046970Z evaluating expression 'success()'
+2026-11-25T06:17:15.4049048Z expression 'success()' evaluated to 'false'
+2026-11-25T06:17:15.4049638Z Skipping step 'Setup Node.js 22' due to 'success()'
+2026-11-25T06:17:15.4646517Z evaluating expression 'always()'
+2026-11-25T06:17:15.4647568Z expression 'always()' evaluated to 'true'
+2026-11-25T06:17:15.4647754Z ⭐ Run Post Checkout
+2026-11-25T06:17:15.4647978Z Writing entry to tarball workflow/outputcmd.txt len:0
+2026-11-25T06:17:15.4648173Z Writing entry to tarball workflow/statecmd.txt len:0
+2026-11-25T06:17:15.4648285Z Writing entry to tarball workflow/pathcmd.txt len:0
+2026-11-25T06:17:15.4648389Z Writing entry to tarball workflow/envs.txt len:0
+2026-11-25T06:17:15.4648474Z Writing entry to tarball workflow/SUMMARY.md len:0
+2026-11-25T06:17:15.4648579Z Extracting content to '/var/run/act'
+2026-11-25T06:17:15.4764747Z run post step for 'Checkout'
+2026-11-25T06:17:15.4767811Z executing remote job container: [node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]
+2026-11-25T06:17:15.5208909Z   🐳  docker exec cmd=[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js] user= workdir=
+2026-11-25T06:17:15.5209258Z Exec command '[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]'
+2026-11-25T06:17:15.5209723Z Working directory '/workspace/demo/app'
+2026-11-25T06:17:15.7470857Z [command]/usr/bin/git version
+2026-11-25T06:17:15.7524618Z git version 2.55.0
+2026-11-25T06:17:15.7555310Z ***
+2026-11-25T06:17:15.7607152Z Temporarily overriding HOME='/tmp/5f3c8033-b4df-4342-8b3b-8df68adc297f' before making global git config changes
+2026-11-25T06:17:15.7608151Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-25T06:17:15.7617988Z [command]/usr/bin/git config --global --add safe.directory /workspace/demo/app
+2026-11-25T06:17:15.7676334Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-25T06:17:15.7729669Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-25T06:17:15.8099929Z [command]/usr/bin/git config --local --name-only --get-regexp http\.http\:\/\/gitea\:3030\/\.extraheader
+2026-11-25T06:17:15.8137851Z http.https://gitea.example/.extraheader
+2026-11-25T06:17:15.8147494Z [command]/usr/bin/git config --local --unset-all http.https://gitea.example/.extraheader
+2026-11-25T06:17:15.8187657Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.http\:\/\/gitea\:3030\/\.extraheader' && git config --local --unset-all 'http.https://gitea.example/.extraheader' || :"
+2026-11-25T06:17:15.8522149Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-25T06:17:15.8579521Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-25T06:17:15.9149861Z   ✅  Success - Post Checkout
+2026-11-25T06:17:15.9567459Z Cleaning up container for job Embedder
+2026-11-25T06:17:16.2911369Z Removed container: 8e7b04d2df61a26a935c63f902b47f50e3a547d0c0b706cf897855767b48dd5b
+2026-11-25T06:17:16.3007955Z   🐳  docker volume rm GITEA-ACTIONS-TASK-1039-WORKFLOW-CI-JOB-Embedder-b6deb903b931b7b2965c5fe57c1aef66c4eefea908afe708a8f733d435c99c7c
+2026-11-25T06:17:16.3972393Z   🐳  docker volume rm GITEA-ACTIONS-TASK-1039-WORKFLOW-CI-JOB-Embedder-b6deb903b931b7b2965c5fe57c1aef66c4eefea908afe708a8f733d435c99c7c-env
+2026-11-25T06:17:16.5718934Z 🏁  Job failed

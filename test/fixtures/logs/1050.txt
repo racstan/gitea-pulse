@@ -1,0 +1,81 @@
+2026-11-25T04:21:46.4705354Z 
+2026-11-25T04:21:46.4705981Z 
+2026-11-25T04:21:46.4706134Z [chromium] › tests/Browser/book-tools.spec.ts:17:5 › tools around a book › credits-only/h1: Autopilot shows the heavy-use notice first, the start form only after I understand, and another book asks again
+2026-11-25T04:21:47.4051188Z 
+2026-11-25T04:21:47.4051742Z 
+2026-11-25T04:21:49.9547817Z [23/60] [chromium] › tests/Browser/book-tools.spec.ts:41:5 › tools around a book › guided-tour/h1: Take the tour lights up the sidebar parts one by one, and on a phone points at the menu button
+2026-11-25T04:21:50.4786468Z 
+2026-11-25T04:21:50.4787575Z 
+2026-11-25T04:21:50.4787811Z [chromium] › tests/Browser/book-tools.spec.ts:41:5 › tools around a book › guided-tour/h1: Take the tour lights up the sidebar parts one by one, and on a phone points at the menu button
+2026-11-25T04:21:51.4435740Z 
+2026-11-25T04:21:51.4436472Z 
+2026-11-25T04:21:53.7064072Z 
+2026-11-25T04:21:53.7064753Z 
+2026-11-25T04:21:54.3700618Z [24/60] [chromium] › tests/Browser/book-tools.spec.ts:76:5 › tools around a book › print-targets/h1: changing the printer changes the page-size list and the binding and paper options
+2026-11-25T04:21:54.8722232Z 
+2026-11-25T04:21:54.8722905Z 
+2026-11-25T04:21:54.8723081Z [chromium] › tests/Browser/book-tools.spec.ts:76:5 › tools around a book › print-targets/h1: changing the printer changes the page-size list and the binding and paper options
+2026-11-25T04:21:59.4254161Z [25/60] [chromium] › tests/Browser/book-tools.spec.ts:110:5 › tools around a book › print-targets/h3: the export dialog lists a pre-print check for the book's printer
+2026-11-25T04:22:00.1341641Z 
+2026-11-25T04:22:00.1342713Z 
+2026-11-25T04:22:00.1342971Z [chromium] › tests/Browser/book-tools.spec.ts:110:5 › tools around a book › print-targets/h3: the export dialog lists a pre-print check for the book's printer
+2026-11-25T04:22:02.8892580Z [26/60] [chromium] › tests/Browser/editor-layout.spec.ts:17:5 › the editor's layout › simpler-toolbar/h1: the top bar has Search, Ask, Autopilot, Focus, Preview and a Book menu holding Versions, Share and Export
+2026-11-25T04:22:03.5165659Z 
+2026-11-25T04:22:03.5166491Z 
+2026-11-25T04:22:03.5166791Z [chromium] › tests/Browser/editor-layout.spec.ts:17:5 › the editor's layout › simpler-toolbar/h1: the top bar has Search, Ask, Autopilot, Focus, Preview and a Book menu holding Versions, Share and Export
+2026-11-25T04:22:05.3158128Z [27/60] [chromium] › tests/Browser/editor-layout.spec.ts:33:5 › the editor's layout › editor-side-panels/h1 and simpler-consistent-app-layout/h1: Ask and Autopilot open on the right, and the manuscript hides and comes back from the toolbar
+2026-11-25T04:22:05.8050881Z 
+2026-11-25T04:22:05.8051541Z 
+2026-11-25T04:22:05.8051718Z [chromium] › tests/Browser/editor-layout.spec.ts:33:5 › the editor's layout › editor-side-panels/h1 and simpler-consistent-app-layout/h1: Ask and Autopilot open on the right, and the manuscript hides and comes back from the toolbar
+2026-11-25T04:22:07.6761681Z [28/60] [chromium] › tests/Browser/editor-layout.spec.ts:57:5 › the editor's layout › bible-at-mention/h1: typing @ offers the story bible's names and a picked name is highlighted
+2026-11-25T04:22:08.2336486Z [chromium] › tests/Browser/editor-layout.spec.ts:57:5 › the editor's layout › bible-at-mention/h1: typing @ offers the story bible's names and a picked name is highlighted
+2026-11-25T04:22:08.2337425Z 
+2026-11-25T04:22:08.2337596Z 
+2026-11-25T04:22:09.1863212Z 
+2026-11-25T04:22:09.1863816Z 
+2026-11-25T04:22:10.6235643Z [29/60] [chromium] › tests/Browser/editor-layout.spec.ts:73:5 › the editor's layout › live-audit-fixes/h1: Add a book opens the New book dialog with the Point of view list closed
+2026-11-25T04:22:11.1255501Z 
+2026-11-25T04:22:11.1256149Z 
+2026-11-25T04:22:11.1256314Z [chromium] › tests/Browser/editor-layout.spec.ts:73:5 › the editor's layout › live-audit-fixes/h1: Add a book opens the New book dialog with the Point of view list closed
+2026-11-25T04:22:12.0230086Z 
+2026-11-25T04:22:12.0231500Z 
+2026-11-25T04:22:12.3462986Z 
+2026-11-25T04:22:12.3463807Z 
+2026-11-25T04:22:13.0658650Z [30/60] [chromium] › tests/Browser/editor-layout.spec.ts:86:5 › the editor's layout › loading-and-empty-states/h1: an empty project and an empty Plot threads page show an illustration, a title and one button
+2026-11-25T04:22:13.5891677Z 
+2026-11-25T04:22:13.5892330Z 
+2026-11-25T04:22:13.5892483Z [chromium] › tests/Browser/editor-layout.spec.ts:86:5 › the editor's layout › loading-and-empty-states/h1: an empty project and an empty Plot threads page show an illustration, a title and one button
+2026-11-25T04:22:14.9799578Z 
+2026-11-25T04:22:14.9800236Z 
+2026-11-25T04:22:15.5488844Z [31/60] [chromium] › tests/Browser/plan-limits.spec.ts:29:5 › a writer at a plan limit › is told why and offered the plans, and comes back after
+2026-11-25T04:22:24.6207264Z [32/60] [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Free: pages, promises and refusals agree
+2026-11-25T04:22:25.5838547Z 
+2026-11-25T04:22:25.5839223Z 
+2026-11-25T04:22:25.5839374Z [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Free: pages, promises and refusals agree
+2026-11-25T04:22:29.9315559Z [33/60] [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Plus: pages, promises and refusals agree
+2026-11-25T04:22:30.8927739Z [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Plus: pages, promises and refusals agree
+2026-11-25T04:22:30.8928510Z 
+2026-11-25T04:22:30.8928629Z 
+2026-11-25T04:22:35.0128103Z [34/60] [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Pro: pages, promises and refusals agree
+2026-11-25T04:22:35.9184851Z [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Pro: pages, promises and refusals agree
+2026-11-25T04:22:35.9185837Z 
+2026-11-25T04:22:35.9185994Z 
+2026-11-25T04:22:39.7237856Z [35/60] [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Architect (no key): pages, promises and refusals agree
+2026-11-25T04:22:40.6225386Z 
+2026-11-25T04:22:40.6225989Z 
+2026-11-25T04:22:40.6226180Z [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Architect (no key): pages, promises and refusals agree
+2026-11-25T04:22:44.7454089Z [36/60] [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Free + Short pass: pages, promises and refusals agree
+2026-11-25T04:22:45.6871759Z [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Free + Short pass: pages, promises and refusals agree
+2026-11-25T04:22:45.6872508Z 
+2026-11-25T04:22:45.6872607Z 
+2026-11-25T04:22:49.6236511Z [37/60] [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Free + Novel pass: pages, promises and refusals agree
+2026-11-25T04:22:50.6320429Z 
+2026-11-25T04:22:50.6321283Z 
+2026-11-25T04:22:50.6321484Z [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Free + Novel pass: pages, promises and refusals agree
+2026-11-25T04:22:54.3579354Z [38/60] [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Free + Series pass: pages, promises and refusals agree
+2026-11-25T04:22:55.2470723Z 
+2026-11-25T04:22:55.2471321Z 
+2026-11-25T04:22:55.2471485Z [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Free + Series pass: pages, promises and refusals agree
+2026-11-25T04:22:58.6350575Z [39/60] [chromium] › tests/Browser/plan-tiers.spec.ts:118:5 › Pro plan that ended: pages, promises and refusals agree
+2026-11-25T04:22:59.5319311Z   ❌  Failure - Main Browser tests
+

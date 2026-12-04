@@ -1,0 +1,81 @@
+2026-11-25T15:55:07.2649988Z E: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm-amdgpu1_2.4.125-1ubuntu0.1%7e24.04.2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2650164Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libp/libpciaccess/libpciaccess0_0.17-3ubuntu0.24.04.3_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2650329Z E: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/libd/libdrm/libdrm-intel1_2.4.125-1ubuntu0.1%7e24.04.2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2650499Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libf/libfontenc/libfontenc1_1.1.8-1build1_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2650763Z E: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/l/llvm-toolchain-20/libllvm20_20.1.2-0ubuntu1%7e24.04.3_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2650918Z E: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/libx/libx11/libx11-xcb1_1.8.7-1ubuntu0.1_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2651068Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-dri3-0_1.15-1ubuntu2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2651184Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-present0_1.15-1ubuntu2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2651293Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-randr0_1.15-1ubuntu2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2651461Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-sync1_1.15-1ubuntu2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2651590Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-xfixes0_1.15-1ubuntu2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2651712Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxshmfence/libxshmfence1_1.3-1build5_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2651834Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa-libgallium_25.2.8-0ubuntu0.24.04.5_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2651987Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/libgbm1_25.2.8-0ubuntu0.24.04.5_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2652098Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/v/vulkan-loader/libvulkan1_1.3.275.0-1build1_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2652257Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/libgl1-mesa-dri_25.2.8-0ubuntu0.24.04.5_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2652395Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-glx0_1.15-1ubuntu2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2652529Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxxf86vm/libxxf86vm1_1.1.4-1build4_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2652637Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/libglx-mesa0_25.2.8-0ubuntu0.24.04.5_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2652748Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/n/nspr/libnspr4_4.35-1.1build1_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2653059Z E: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/n/nss/libnss3_3.98-1ubuntu0.3_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2653179Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxmu/libxmu6_1.1.3-3build2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2653318Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxaw/libxaw7_1.0.14-1build2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2653438Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxcomposite/libxcomposite1_0.4.5-1build3_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2653671Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxdamage/libxdamage1_1.1.6-1build1_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2653935Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxfixes/libxfixes3_6.0.0-2build1_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2654077Z E: Failed to fetch http://security.ubuntu.com/ubuntu/pool/main/libx/libxfont/libxfont2_2.0.6-1%2bdeb13u1build0.24.04.2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2654243Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxkbfile/libxkbfile1_1.1.0-1build4_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2654374Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libx/libxrandr/libxrandr2_1.5.2-2build1_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2654489Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/x/x11-xkb-utils/x11-xkb-utils_7.7%2b8build2_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2654590Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/x/xfonts-encodings/xfonts-encodings_1.0.5-0ubuntu2_all.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2654777Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/x/xfonts-utils/xfonts-utils_7.7%2b6build3_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2654935Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/x/xfonts-cyrillic/xfonts-cyrillic_1.0.5%2bnmu1_all.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2655097Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/x/xfonts-scalable/xfonts-scalable_1.0.3-1.3_all.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2655467Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/x/xorg-server/xserver-common_21.1.12-1ubuntu1.9_all.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2655633Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libglvnd0_1.7.0-1build1_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2655817Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libglx0_1.7.0-1build1_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2656037Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libgl1_1.7.0-1build1_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2656247Z E: Failed to fetch http://archive.ubuntu.com/ubuntu/pool/universe/x/xorg-server/xvfb_21.1.12-1ubuntu1.9_amd64.deb  Unable to connect to archive.ubuntu.com:http: [IP: 10.0.0.1 80]
+2026-11-25T15:55:07.2656371Z E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
+2026-11-25T15:55:07.2724960Z Failed to install browsers
+2026-11-25T15:55:07.2725850Z Error: Installation process exited with code: 100
+2026-11-25T15:55:07.3070971Z   ❌  Failure - Main Browser tests
+2026-11-25T15:55:07.3556788Z exitcode '1': failure
+2026-11-25T15:55:07.5720006Z evaluating expression 'success()'
+2026-11-25T15:55:07.5720680Z expression 'success()' evaluated to 'false'
+2026-11-25T15:55:07.5720911Z Skipping step 'Setup Node.js 22' due to 'success()'
+2026-11-25T15:55:07.6270031Z evaluating expression 'always()'
+2026-11-25T15:55:07.6270675Z expression 'always()' evaluated to 'true'
+2026-11-25T15:55:07.6270851Z ⭐ Run Post Checkout
+2026-11-25T15:55:07.6271124Z Writing entry to tarball workflow/outputcmd.txt len:0
+2026-11-25T15:55:07.6271358Z Writing entry to tarball workflow/statecmd.txt len:0
+2026-11-25T15:55:07.6271503Z Writing entry to tarball workflow/pathcmd.txt len:0
+2026-11-25T15:55:07.6271632Z Writing entry to tarball workflow/envs.txt len:0
+2026-11-25T15:55:07.6271738Z Writing entry to tarball workflow/SUMMARY.md len:0
+2026-11-25T15:55:07.6271851Z Extracting content to '/var/run/act'
+2026-11-25T15:55:07.6379589Z run post step for 'Checkout'
+2026-11-25T15:55:07.6380906Z executing remote job container: [node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]
+2026-11-25T15:55:07.6827448Z   🐳  docker exec cmd=[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js] user= workdir=
+2026-11-25T15:55:07.6828009Z Exec command '[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]'
+2026-11-25T15:55:07.6828649Z Working directory '/workspace/demo/app'
+2026-11-25T15:55:07.8481023Z [command]/usr/bin/git version
+2026-11-25T15:55:07.8545652Z git version 2.55.0
+2026-11-25T15:55:07.8571445Z ***
+2026-11-25T15:55:07.8596614Z Temporarily overriding HOME='/tmp/396d254d-1a9f-4694-8436-fccc705adced' before making global git config changes
+2026-11-25T15:55:07.8597340Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-25T15:55:07.8604537Z [command]/usr/bin/git config --global --add safe.directory /workspace/demo/app
+2026-11-25T15:55:07.8656860Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-25T15:55:07.8708324Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-25T15:55:07.9056657Z [command]/usr/bin/git config --local --name-only --get-regexp http\.http\:\/\/gitea\:3030\/\.extraheader
+2026-11-25T15:55:07.9089617Z http.https://gitea.example/.extraheader
+2026-11-25T15:55:07.9102358Z [command]/usr/bin/git config --local --unset-all http.https://gitea.example/.extraheader
+2026-11-25T15:55:07.9151852Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.http\:\/\/gitea\:3030\/\.extraheader' && git config --local --unset-all 'http.https://gitea.example/.extraheader' || :"
+2026-11-25T15:55:07.9509734Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-25T15:55:07.9558647Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-25T15:55:08.0094592Z   ✅  Success - Post Checkout
+2026-11-25T15:55:08.0516536Z Cleaning up container for job Tests, style and build
+2026-11-25T15:55:08.7736309Z Removed container: 29abfd1bb386e482b4f6065dd58ca4fb5d33baa15eaadd999f56a77ebf993804
+2026-11-25T15:55:08.7812081Z   🐳  docker volume rm GITEA-ACTIONS-TASK-1183-WORKFLOW-CI-JOB-Tests-style-and-build-b6ea4c35fdb1bbb87843b7bbb7aab57e7cd11b36e4e34f5a6518b5fecc181481
+2026-11-25T15:55:10.5922277Z   🐳  docker volume rm GITEA-ACTIONS-TASK-1183-WORKFLOW-CI-JOB-Tests-style-and-build-b6ea4c35fdb1bbb87843b7bbb7aab57e7cd11b36e4e34f5a6518b5fecc181481-env
+2026-11-25T15:55:10.8012207Z 🏁  Job failed

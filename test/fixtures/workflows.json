@@ -1,0 +1,8 @@
+[
+ {
+  "id": "ci.yml",
+  "name": "CI",
+  "path": ".gitea/workflows/ci.yml",
+  "state": "active"
+ }
+]

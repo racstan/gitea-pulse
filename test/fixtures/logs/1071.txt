@@ -1,0 +1,81 @@
+2026-11-25T08:07:16.7924051Z 
+2026-11-25T08:07:16.7924460Z 
+2026-11-25T08:07:16.7924610Z [chromium] › tests/Browser/story-chronology.spec.ts:31:5 › story chronology › the Timeline tab lists scenes in story order with flashbacks, gaps and undated scenes
+2026-11-25T08:07:17.1805564Z 
+2026-11-25T08:07:17.1806228Z 
+2026-11-25T08:07:18.9323670Z [56/64] [chromium] › tests/Browser/story-chronology.spec.ts:47:5 › story chronology › a scene's date and flashback mark are set in its Context tab, and a character has a birth date in Lore
+2026-11-25T08:07:19.4201992Z 
+2026-11-25T08:07:19.4202661Z 
+2026-11-25T08:07:19.4202856Z [chromium] › tests/Browser/story-chronology.spec.ts:47:5 › story chronology › a scene's date and flashback mark are set in its Context tab, and a character has a birth date in Lore
+2026-11-25T08:07:19.8210919Z 
+2026-11-25T08:07:19.8211505Z 
+2026-11-25T08:07:22.3595098Z [57/64] [chromium] › tests/Browser/story-state.spec.ts:35:5 › story state in Lore › a character shows where they were, what they carried and knew, and how relationships ran
+2026-11-25T08:07:22.8440488Z 
+2026-11-25T08:07:22.8441156Z 
+2026-11-25T08:07:22.8441309Z [chromium] › tests/Browser/story-state.spec.ts:35:5 › story state in Lore › a character shows where they were, what they carried and knew, and how relationships ran
+2026-11-25T08:07:23.2284344Z 
+2026-11-25T08:07:23.2285108Z 
+2026-11-25T08:07:24.4004023Z [58/64] [chromium] › tests/Browser/writing-flows.spec.ts:89:5 › the writing flows after the UX audit › the editor shows what Autopilot is writing, an Export button and the whole-book check
+2026-11-25T08:07:24.8291914Z 
+2026-11-25T08:07:24.8292494Z 
+2026-11-25T08:07:24.8292698Z [chromium] › tests/Browser/writing-flows.spec.ts:89:5 › the writing flows after the UX audit › the editor shows what Autopilot is writing, an Export button and the whole-book check
+2026-11-25T08:07:27.8144905Z [59/64] [chromium] › tests/Browser/writing-flows.spec.ts:119:5 › the writing flows after the UX audit › on a phone the editor's tabs fit and the toolbar keeps two labelled actions
+2026-11-25T08:07:29.5512144Z [60/64] [chromium] › tests/Browser/writing-flows.spec.ts:143:5 › the writing flows after the UX audit › a finished run offers to check what it wrote and doesn't ask about credits again
+2026-11-25T08:07:29.9115007Z 
+2026-11-25T08:07:29.9115671Z 
+2026-11-25T08:07:29.9115875Z [chromium] › tests/Browser/writing-flows.spec.ts:143:5 › the writing flows after the UX audit › a finished run offers to check what it wrote and doesn't ask about credits again
+2026-11-25T08:07:31.8158328Z [61/64] [chromium] › tests/Browser/writing-flows.spec.ts:163:5 › the writing flows after the UX audit › the New book dialog starts a novel on a novel's page size, in two short groups
+2026-11-25T08:07:33.2552581Z [62/64] [chromium] › tests/Browser/writing-flows.spec.ts:194:5 › the writing flows after the UX audit › Settings ▸ Writing puts the book defaults first, with a genre list and a per-kind page size
+2026-11-25T08:07:35.4407758Z [chromium] › tests/Browser/writing-flows.spec.ts:194:5 › the writing flows after the UX audit › Settings ▸ Writing puts the book defaults first, with a genre list and a per-kind page size
+2026-11-25T08:07:35.4408511Z 
+2026-11-25T08:07:35.4408603Z 
+2026-11-25T08:07:35.7472273Z 
+2026-11-25T08:07:35.7472930Z 
+2026-11-25T08:07:35.7629980Z [63/64] [chromium] › tests/Browser/writing-flows.spec.ts:217:5 › the writing flows after the UX audit › book cards keep their title and a short date in view
+2026-11-25T08:07:36.7230132Z [64/64] [chromium] › tests/Browser/writing-flows.spec.ts:230:5 › the writing flows after the UX audit › the tour points at Lore, Ask and the story map inside the writer's book
+2026-11-25T08:07:37.0714978Z 
+2026-11-25T08:07:37.0715639Z 
+2026-11-25T08:07:37.0715816Z [chromium] › tests/Browser/writing-flows.spec.ts:230:5 › the writing flows after the UX audit › the tour points at Lore, Ask and the story map inside the writer's book
+2026-11-25T08:07:40.4032201Z [65/64] [chromium] › tests/Browser/writing-flows.spec.ts:262:5 › the writing flows after the UX audit › admin AI settings show the mode in use and only its settings
+2026-11-25T08:07:41.7198468Z   1 failed
+2026-11-25T08:07:41.7199099Z     [chromium] › tests/Browser/book-tools.spec.ts:41:5 › tools around a book › guided-tour/h1: Take the tour lights up the sidebar parts one by one, and on a phone points at the menu button 
+2026-11-25T08:07:41.7199252Z   63 passed (4.2m)
+2026-11-25T08:07:41.7553545Z   ❌  Failure - Main Browser tests
+2026-11-25T08:07:41.7991230Z exitcode '1': failure
+2026-11-25T08:07:41.9910771Z evaluating expression 'success()'
+2026-11-25T08:07:41.9911410Z expression 'success()' evaluated to 'false'
+2026-11-25T08:07:41.9911636Z Skipping step 'Setup Node.js 22' due to 'success()'
+2026-11-25T08:07:42.0384780Z evaluating expression 'always()'
+2026-11-25T08:07:42.0385358Z expression 'always()' evaluated to 'true'
+2026-11-25T08:07:42.0385493Z ⭐ Run Post Checkout
+2026-11-25T08:07:42.0385706Z Writing entry to tarball workflow/outputcmd.txt len:0
+2026-11-25T08:07:42.0385874Z Writing entry to tarball workflow/statecmd.txt len:0
+2026-11-25T08:07:42.0386445Z Writing entry to tarball workflow/pathcmd.txt len:0
+2026-11-25T08:07:42.0386663Z Writing entry to tarball workflow/envs.txt len:0
+2026-11-25T08:07:42.0386777Z Writing entry to tarball workflow/SUMMARY.md len:0
+2026-11-25T08:07:42.0387005Z Extracting content to '/var/run/act'
+2026-11-25T08:07:42.0485031Z run post step for 'Checkout'
+2026-11-25T08:07:42.0485928Z executing remote job container: [node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]
+2026-11-25T08:07:42.0881812Z   🐳  docker exec cmd=[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js] user= workdir=
+2026-11-25T08:07:42.0882123Z Exec command '[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]'
+2026-11-25T08:07:42.0882589Z Working directory '/workspace/demo/app'
+2026-11-25T08:07:42.2457193Z [command]/usr/bin/git version
+2026-11-25T08:07:42.2512635Z git version 2.55.0
+2026-11-25T08:07:42.2539548Z ***
+2026-11-25T08:07:42.2574815Z Temporarily overriding HOME='/tmp/63c7d37e-df7d-4f5d-abec-8ea34adba7a0' before making global git config changes
+2026-11-25T08:07:42.2575394Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-25T08:07:42.2581969Z [command]/usr/bin/git config --global --add safe.directory /workspace/demo/app
+2026-11-25T08:07:42.2633612Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-25T08:07:42.2696880Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-25T08:07:42.3052622Z [command]/usr/bin/git config --local --name-only --get-regexp http\.http\:\/\/gitea\:3030\/\.extraheader
+2026-11-25T08:07:42.3085388Z http.https://gitea.example/.extraheader
+2026-11-25T08:07:42.3099344Z [command]/usr/bin/git config --local --unset-all http.https://gitea.example/.extraheader
+2026-11-25T08:07:42.3145531Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.http\:\/\/gitea\:3030\/\.extraheader' && git config --local --unset-all 'http.https://gitea.example/.extraheader' || :"
+2026-11-25T08:07:42.3467269Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-25T08:07:42.3507064Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-25T08:07:42.3993638Z   ✅  Success - Post Checkout
+2026-11-25T08:07:42.4369382Z Cleaning up container for job Tests, style and build
+2026-11-25T08:07:43.4120715Z Removed container: ea2fdc41a8c94ce2ef4c3ffb694156288d8a95c3591b254a3ecc46dd812c45da
+2026-11-25T08:07:43.4193672Z   🐳  docker volume rm GITEA-ACTIONS-TASK-1053-WORKFLOW-CI-JOB-Tests-style-and-build-6ecb9ce245f4b77d52300149adf0a3ddf77a3383ea02b243c5800ee7d6c503a0
+2026-11-25T08:07:45.1820751Z   🐳  docker volume rm GITEA-ACTIONS-TASK-1053-WORKFLOW-CI-JOB-Tests-style-and-build-6ecb9ce245f4b77d52300149adf0a3ddf77a3383ea02b243c5800ee7d6c503a0-env
+2026-11-25T08:07:45.3815239Z 🏁  Job failed

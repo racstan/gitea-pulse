@@ -1,0 +1,81 @@
+2026-11-25T15:46:59.1316344Z     at listOnTimeout (node:internal/timers:585:17)
+2026-11-25T15:46:59.1316452Z     at process.processTimers (node:internal/timers:521:7)
+2026-11-25T15:46:59.1519713Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+2026-11-25T15:47:20.9399160Z Error: connect ECONNREFUSED 10.0.0.1:443
+2026-11-25T15:47:20.9400226Z     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16) {
+2026-11-25T15:47:20.9400404Z   errno: -111,
+2026-11-25T15:47:20.9400521Z   code: 'ECONNREFUSED',
+2026-11-25T15:47:20.9400648Z   syscall: 'connect',
+2026-11-25T15:47:20.9400781Z   address: '10.0.0.1',
+2026-11-25T15:47:20.9400886Z   port: 443
+2026-11-25T15:47:20.9400977Z }
+2026-11-25T15:47:20.9569346Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+2026-11-25T15:47:43.1556406Z Error: connect ECONNREFUSED 10.0.0.1:443
+2026-11-25T15:47:43.1557456Z     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16) {
+2026-11-25T15:47:43.1557619Z   errno: -111,
+2026-11-25T15:47:43.1557722Z   code: 'ECONNREFUSED',
+2026-11-25T15:47:43.1557820Z   syscall: 'connect',
+2026-11-25T15:47:43.1557928Z   address: '10.0.0.1',
+2026-11-25T15:47:43.1558028Z   port: 443
+2026-11-25T15:47:43.1558182Z }
+2026-11-25T15:47:43.1777855Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+2026-11-25T15:48:05.0705575Z Error: connect ECONNREFUSED 10.0.0.1:443
+2026-11-25T15:48:05.0706575Z     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16) {
+2026-11-25T15:48:05.0706730Z   errno: -111,
+2026-11-25T15:48:05.0706801Z   code: 'ECONNREFUSED',
+2026-11-25T15:48:05.0706875Z   syscall: 'connect',
+2026-11-25T15:48:05.0706951Z   address: '10.0.0.1',
+2026-11-25T15:48:05.0707019Z   port: 443
+2026-11-25T15:48:05.0707081Z }
+2026-11-25T15:48:05.0920014Z Failed to install browsers
+2026-11-25T15:48:05.0920966Z Error: Failed to download Chrome for Testing 159.0.8154.6 (playwright chromium v1255), caused by
+2026-11-25T15:48:05.0921174Z Error: Download failure, code=1
+2026-11-25T15:48:05.0921268Z     at ChildProcess.<anonymous> (/workspace/demo/app/node_modules/playwright-core/lib/coreBundle.js:34127:32)
+2026-11-25T15:48:05.0921430Z     at ChildProcess.emit (node:events:519:28)
+2026-11-25T15:48:05.0921523Z     at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+2026-11-25T15:48:05.1250413Z   ❌  Failure - Main Install Chromium and fonts
+2026-11-25T15:48:05.1691262Z exitcode '1': failure
+2026-11-25T15:48:05.4198462Z ::group::Run Keep the exports when it fails
+2026-11-25T15:48:05.4199250Z with:
+2026-11-25T15:48:05.4199444Z   if-no-files-found: ignore
+2026-11-25T15:48:05.4199595Z   name: golden-book-exports
+2026-11-25T15:48:05.4199723Z   path: golden-out/
+2026-11-25T15:48:08.0938515Z No files were found with the provided path: golden-out/. No artifacts will be uploaded.
+2026-11-25T15:48:08.1059613Z ::endgroup::
+2026-11-25T15:48:08.2119736Z evaluating expression 'success()'
+2026-11-25T15:48:08.2120447Z expression 'success()' evaluated to 'false'
+2026-11-25T15:48:08.2120662Z Skipping step 'Setup Node.js 22' due to 'success()'
+2026-11-25T15:48:08.2667552Z evaluating expression 'always()'
+2026-11-25T15:48:08.2668351Z expression 'always()' evaluated to 'true'
+2026-11-25T15:48:08.2668547Z ⭐ Run Post Checkout
+2026-11-25T15:48:08.2668847Z Writing entry to tarball workflow/outputcmd.txt len:0
+2026-11-25T15:48:08.2669170Z Writing entry to tarball workflow/statecmd.txt len:0
+2026-11-25T15:48:08.2669403Z Writing entry to tarball workflow/pathcmd.txt len:0
+2026-11-25T15:48:08.2669615Z Writing entry to tarball workflow/envs.txt len:0
+2026-11-25T15:48:08.2669831Z Writing entry to tarball workflow/SUMMARY.md len:0
+2026-11-25T15:48:08.2669963Z Extracting content to '/var/run/act'
+2026-11-25T15:48:08.2777147Z run post step for 'Checkout'
+2026-11-25T15:48:08.2778292Z executing remote job container: [node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]
+2026-11-25T15:48:08.3186107Z   🐳  docker exec cmd=[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js] user= workdir=
+2026-11-25T15:48:08.3186730Z Exec command '[node /var/run/act/actions/c3fe249fe73091a17d6638fe1341e7bd0bcc3466ce52323c0688e83e2463a4ab/dist/index.js]'
+2026-11-25T15:48:08.3187200Z Working directory '/workspace/demo/app'
+2026-11-25T15:48:08.4873599Z [command]/usr/bin/git version
+2026-11-25T15:48:08.4933684Z git version 2.55.0
+2026-11-25T15:48:08.4958306Z ***
+2026-11-25T15:48:08.4993750Z Temporarily overriding HOME='/tmp/f5288c0f-0bab-4238-b3a9-0b24b3c7b501' before making global git config changes
+2026-11-25T15:48:08.4997628Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-25T15:48:08.5002896Z [command]/usr/bin/git config --global --add safe.directory /workspace/demo/app
+2026-11-25T15:48:08.5062098Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-25T15:48:08.5116676Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-25T15:48:08.5524767Z [command]/usr/bin/git config --local --name-only --get-regexp http\.http\:\/\/gitea\:3030\/\.extraheader
+2026-11-25T15:48:08.5569905Z http.https://gitea.example/.extraheader
+2026-11-25T15:48:08.5593310Z [command]/usr/bin/git config --local --unset-all http.https://gitea.example/.extraheader
+2026-11-25T15:48:08.5649125Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.http\:\/\/gitea\:3030\/\.extraheader' && git config --local --unset-all 'http.https://gitea.example/.extraheader' || :"
+2026-11-25T15:48:08.6115197Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-25T15:48:08.6172152Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-25T15:48:08.6963997Z   ✅  Success - Post Checkout
+2026-11-25T15:48:08.7894506Z Cleaning up container for job Golden book exports
+2026-11-25T15:48:09.7112346Z Removed container: 05b8bab05badeecef54e71f29509a300ec4e4f399db5800ab85ceaf70dceb6f8
+2026-11-25T15:48:09.7253140Z   🐳  docker volume rm GITEA-ACTIONS-TASK-1184-WORKFLOW-CI-JOB-Golden-book-exports-6b29f80992740ebb4933f3b18c1d0b163f241343ab78821b14a2dac2ec4f4b04
+2026-11-25T15:48:11.6300234Z   🐳  docker volume rm GITEA-ACTIONS-TASK-1184-WORKFLOW-CI-JOB-Golden-book-exports-6b29f80992740ebb4933f3b18c1d0b163f241343ab78821b14a2dac2ec4f4b04-env
+2026-11-25T15:48:11.8563316Z 🏁  Job failed

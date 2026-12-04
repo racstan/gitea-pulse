@@ -1,0 +1,1586 @@
+[
+ {
+  "id": 404,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 267",
+  "path": "ci.yml@refs/pull/108/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 267,
+  "head_sha": "bb19afd6f3f860f9766a10ca667f02e27331840c",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 109,
+    "number": 108,
+    "head": {
+     "ref": "feature/branch-15",
+     "sha": "bb19afd6f3f860f9766a10ca667f02e27331840c"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T15:20:04Z",
+  "updated_at": "2026-11-26T15:39:07Z",
+  "started_at": "2026-11-26T15:20:07Z",
+  "completed_at": "2026-11-26T15:39:07Z"
+ },
+ {
+  "id": 402,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 266",
+  "path": "ci.yml@refs/pull/107/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 266,
+  "head_sha": "8663d248199be326d7364d1c7a00fe651a4274fb",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 108,
+    "number": 107,
+    "head": {
+     "ref": "feature/branch-16",
+     "sha": "8663d248199be326d7364d1c7a00fe651a4274fb"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T14:43:55Z",
+  "updated_at": "2026-11-26T14:58:09Z",
+  "started_at": "2026-11-26T14:43:56Z",
+  "completed_at": "2026-11-26T14:58:09Z"
+ },
+ {
+  "id": 399,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 265",
+  "path": "ci.yml@refs/pull/106/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 265,
+  "head_sha": "a1881998cfc2d7eee4d75a210e30aca3c662b2a2",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 107,
+    "number": 106,
+    "head": {
+     "ref": "feature/branch-17",
+     "sha": "a1881998cfc2d7eee4d75a210e30aca3c662b2a2"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T14:15:16Z",
+  "updated_at": "2026-11-26T14:35:11Z",
+  "started_at": "2026-11-26T14:15:17Z",
+  "completed_at": "2026-11-26T14:35:11Z"
+ },
+ {
+  "id": 390,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 264",
+  "path": "ci.yml@refs/pull/105/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 264,
+  "head_sha": "a270b99839e381624bdd08d4bc3a912a7a9b57fe",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 106,
+    "number": 105,
+    "head": {
+     "ref": "feature/branch-18",
+     "sha": "a270b99839e381624bdd08d4bc3a912a7a9b57fe"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T13:19:17Z",
+  "updated_at": "2026-11-26T13:35:11Z",
+  "started_at": "2026-11-26T13:19:18Z",
+  "completed_at": "2026-11-26T13:35:11Z"
+ },
+ {
+  "id": 388,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 263",
+  "path": "ci.yml@refs/pull/104/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 263,
+  "head_sha": "8270b305620e8f9fb98d93ebc050a34d0679fad0",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 105,
+    "number": 104,
+    "head": {
+     "ref": "feature/branch-10",
+     "sha": "8270b305620e8f9fb98d93ebc050a34d0679fad0"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T12:52:55Z",
+  "updated_at": "2026-11-26T13:10:41Z",
+  "started_at": "2026-11-26T12:52:59Z",
+  "completed_at": "2026-11-26T13:10:41Z"
+ },
+ {
+  "id": 384,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 262",
+  "path": "ci.yml@refs/pull/104/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 262,
+  "head_sha": "3b8079f355415801455bbbef40487bf8bea674a7",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 105,
+    "number": 104,
+    "head": {
+     "ref": "feature/branch-10",
+     "sha": "3b8079f355415801455bbbef40487bf8bea674a7"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T12:18:47Z",
+  "updated_at": "2026-11-26T12:36:37Z",
+  "started_at": "2026-11-26T12:18:49Z",
+  "completed_at": "2026-11-26T12:36:37Z"
+ },
+ {
+  "id": 375,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 257",
+  "path": "ci.yml@refs/pull/100/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 257,
+  "head_sha": "34d636906af04797156cca74bb74bad96f5a271e",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 101,
+    "number": 100,
+    "head": {
+     "ref": "feature/branch-11",
+     "sha": "34d636906af04797156cca74bb74bad96f5a271e"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T09:38:03Z",
+  "updated_at": "2026-11-26T09:56:48Z",
+  "started_at": "2026-11-26T09:38:05Z",
+  "completed_at": "2026-11-26T09:56:48Z"
+ },
+ {
+  "id": 371,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 255",
+  "path": "ci.yml@refs/heads/feature/branch-12",
+  "event": "push",
+  "run_attempt": 1,
+  "run_number": 255,
+  "head_sha": "e7125eda1ca29dee99481df39b97aedd9ef5b0fa",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 99,
+    "number": 98,
+    "head": {
+     "ref": "feature/branch-12",
+     "sha": "e7125eda1ca29dee99481df39b97aedd9ef5b0fa"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T03:24:20Z",
+  "updated_at": "2026-11-26T03:24:20Z",
+  "started_at": "2026-11-26T03:24:20Z",
+  "completed_at": "2026-11-26T03:24:20Z"
+ },
+ {
+  "id": 370,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/370/attempts/1",
+  "display_title": "Change for run 254",
+  "path": "ci.yml@refs/pull/99/head",
+  "event": "pull_request",
+  "run_attempt": 2,
+  "run_number": 254,
+  "head_sha": "8456229b69de501b92aaefd6bf489aa6f8a8bdee",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 100,
+    "number": 99,
+    "head": {
+     "ref": "feature/branch-2",
+     "sha": "8456229b69de501b92aaefd6bf489aa6f8a8bdee"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T03:22:18Z",
+  "updated_at": "2026-11-26T03:59:26Z",
+  "started_at": "2026-11-26T03:45:29Z",
+  "completed_at": "2026-11-26T03:59:26Z"
+ },
+ {
+  "id": 370,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 254",
+  "path": "ci.yml@refs/pull/99/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 254,
+  "head_sha": "8456229b69de501b92aaefd6bf489aa6f8a8bdee",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 100,
+    "number": 99,
+    "head": {
+     "ref": "feature/branch-2",
+     "sha": "8456229b69de501b92aaefd6bf489aa6f8a8bdee"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T03:22:18Z",
+  "updated_at": "2026-11-26T03:59:26Z",
+  "started_at": "2026-11-26T03:22:23Z",
+  "completed_at": "2026-11-26T03:41:31Z"
+ },
+ {
+  "id": 369,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 253",
+  "path": "ci.yml@refs/pull/99/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 253,
+  "head_sha": "5c80654f46c2026c80fdb654d872d72d908f1f33",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 100,
+    "number": 99,
+    "head": {
+     "ref": "feature/branch-2",
+     "sha": "5c80654f46c2026c80fdb654d872d72d908f1f33"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T03:20:59Z",
+  "updated_at": "2026-11-26T03:22:18Z",
+  "started_at": "2026-11-26T03:21:03Z",
+  "completed_at": "2026-11-26T03:22:18Z"
+ },
+ {
+  "id": 367,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 251",
+  "path": "ci.yml@refs/heads/feature/branch-12",
+  "event": "push",
+  "run_attempt": 1,
+  "run_number": 251,
+  "head_sha": "75c9653aefe2c4503a5b9efb97ddd2f65d07a8a1",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 99,
+    "number": 98,
+    "head": {
+     "ref": "feature/branch-12",
+     "sha": "75c9653aefe2c4503a5b9efb97ddd2f65d07a8a1"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-26T03:17:52Z",
+  "updated_at": "2026-11-26T03:17:52Z",
+  "started_at": "2026-11-26T03:17:52Z",
+  "completed_at": "2026-11-26T03:17:52Z"
+ },
+ {
+  "id": 358,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 246",
+  "path": "ci.yml@refs/pull/94/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 246,
+  "head_sha": "edb1e5ae521d7e87941e16f3f057e0f46bf02b5a",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 95,
+    "number": 94,
+    "head": {
+     "ref": "feature/branch-13",
+     "sha": "edb1e5ae521d7e87941e16f3f057e0f46bf02b5a"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-25T16:02:11Z",
+  "updated_at": "2026-11-25T16:17:24Z",
+  "started_at": "2026-11-25T16:02:40Z",
+  "completed_at": "2026-11-25T16:17:24Z"
+ },
+ {
+  "id": 356,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/356/attempts/1",
+  "display_title": "Change for run 245",
+  "path": "ci.yml@refs/pull/93/head",
+  "event": "pull_request",
+  "run_attempt": 2,
+  "run_number": 245,
+  "head_sha": "8cafc3008b4047d8103214179c6645422406caac",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 94,
+    "number": 93,
+    "head": {
+     "ref": "feature/branch-3",
+     "sha": "8cafc3008b4047d8103214179c6645422406caac"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-25T15:39:35Z",
+  "updated_at": "2026-11-25T16:11:46Z",
+  "started_at": "2026-11-25T15:56:03Z",
+  "completed_at": "2026-11-25T16:11:46Z"
+ },
+ {
+  "id": 356,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 245",
+  "path": "ci.yml@refs/pull/93/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 245,
+  "head_sha": "8cafc3008b4047d8103214179c6645422406caac",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 94,
+    "number": 93,
+    "head": {
+     "ref": "feature/branch-3",
+     "sha": "8cafc3008b4047d8103214179c6645422406caac"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-25T15:39:35Z",
+  "updated_at": "2026-11-25T16:11:46Z",
+  "started_at": "2026-11-25T15:39:35Z",
+  "completed_at": "2026-11-25T15:55:11Z"
+ },
+ {
+  "id": 350,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 241",
+  "path": "ci.yml@refs/pull/91/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 241,
+  "head_sha": "3d2e05172ccccd7c54ca2714fe3bb42443c09f1a",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 92,
+    "number": 91,
+    "head": {
+     "ref": "feature/branch-14",
+     "sha": "3d2e05172ccccd7c54ca2714fe3bb42443c09f1a"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-25T14:31:59Z",
+  "updated_at": "2026-11-25T14:59:17Z",
+  "started_at": "2026-11-25T14:37:50Z",
+  "completed_at": "2026-11-25T14:59:17Z"
+ },
+ {
+  "id": 316,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/316/attempts/1",
+  "display_title": "Change for run 216",
+  "path": "ci.yml@refs/pull/79/head",
+  "event": "pull_request",
+  "run_attempt": 2,
+  "run_number": 216,
+  "head_sha": "67f1c4b62f1ebdb3c5c324e97f75263e5b818cad",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 80,
+    "number": 79,
+    "head": {
+     "ref": "feature/branch-4",
+     "sha": "67f1c4b62f1ebdb3c5c324e97f75263e5b818cad"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-25T07:55:13Z",
+  "updated_at": "2026-11-25T08:15:17Z",
+  "started_at": "2026-11-25T08:10:44Z",
+  "completed_at": "2026-11-25T08:15:17Z"
+ },
+ {
+  "id": 316,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 216",
+  "path": "ci.yml@refs/pull/79/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 216,
+  "head_sha": "67f1c4b62f1ebdb3c5c324e97f75263e5b818cad",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 80,
+    "number": 79,
+    "head": {
+     "ref": "feature/branch-4",
+     "sha": "67f1c4b62f1ebdb3c5c324e97f75263e5b818cad"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-25T07:55:13Z",
+  "updated_at": "2026-11-25T08:15:17Z",
+  "started_at": "2026-11-25T07:55:14Z",
+  "completed_at": "2026-11-25T08:07:45Z"
+ },
+ {
+  "id": 312,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/312/attempts/2",
+  "display_title": "Change for run 213",
+  "path": "ci.yml@refs/pull/76/head",
+  "event": "pull_request",
+  "run_attempt": 3,
+  "run_number": 213,
+  "head_sha": "94b5951b940400447b3e49516b63d1a5e8570b70",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 77,
+    "number": 76,
+    "head": {
+     "ref": "feature/branch-5",
+     "sha": "94b5951b940400447b3e49516b63d1a5e8570b70"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-25T04:10:24Z",
+  "updated_at": "2026-11-25T06:33:26Z",
+  "started_at": "2026-11-25T06:19:02Z",
+  "completed_at": "2026-11-25T06:33:26Z"
+ },
+ {
+  "id": 312,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/312/attempts/1",
+  "display_title": "Change for run 213",
+  "path": "ci.yml@refs/pull/76/head",
+  "event": "pull_request",
+  "run_attempt": 2,
+  "run_number": 213,
+  "head_sha": "94b5951b940400447b3e49516b63d1a5e8570b70",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 77,
+    "number": 76,
+    "head": {
+     "ref": "feature/branch-5",
+     "sha": "94b5951b940400447b3e49516b63d1a5e8570b70"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-25T04:10:24Z",
+  "updated_at": "2026-11-25T06:33:26Z",
+  "started_at": "2026-11-25T06:15:47Z",
+  "completed_at": "2026-11-25T06:17:27Z"
+ },
+ {
+  "id": 312,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 213",
+  "path": "ci.yml@refs/pull/76/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 213,
+  "head_sha": "94b5951b940400447b3e49516b63d1a5e8570b70",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 77,
+    "number": 76,
+    "head": {
+     "ref": "feature/branch-5",
+     "sha": "94b5951b940400447b3e49516b63d1a5e8570b70"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-25T04:10:24Z",
+  "updated_at": "2026-11-25T06:33:26Z",
+  "started_at": "2026-11-25T04:10:26Z",
+  "completed_at": "2026-11-25T06:11:37Z"
+ },
+ {
+  "id": 294,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/294/attempts/1",
+  "display_title": "Change for run 207",
+  "path": "ci.yml@refs/pull/73/head",
+  "event": "pull_request",
+  "run_attempt": 2,
+  "run_number": 207,
+  "head_sha": "0212c59b2f9d3132b1892fed88bf1bffdfe440bc",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 74,
+    "number": 73,
+    "head": {
+     "ref": "feature/branch-6",
+     "sha": "0212c59b2f9d3132b1892fed88bf1bffdfe440bc"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-24T11:26:50Z",
+  "updated_at": "2026-11-24T12:09:12Z",
+  "started_at": "2026-11-24T11:57:44Z",
+  "completed_at": "2026-11-24T12:09:12Z"
+ },
+ {
+  "id": 294,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 207",
+  "path": "ci.yml@refs/pull/73/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 207,
+  "head_sha": "0212c59b2f9d3132b1892fed88bf1bffdfe440bc",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 74,
+    "number": 73,
+    "head": {
+     "ref": "feature/branch-6",
+     "sha": "0212c59b2f9d3132b1892fed88bf1bffdfe440bc"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-24T11:26:50Z",
+  "updated_at": "2026-11-24T12:09:12Z",
+  "started_at": "2026-11-24T11:26:53Z",
+  "completed_at": "2026-11-24T11:53:12Z"
+ },
+ {
+  "id": 282,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/282/attempts/2",
+  "display_title": "Change for run 201",
+  "path": "ci.yml@refs/pull/69/head",
+  "event": "pull_request",
+  "run_attempt": 3,
+  "run_number": 201,
+  "head_sha": "44f124b8bf61e4a0de3e63c63a06cf49ed53759d",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 70,
+    "number": 69,
+    "head": {
+     "ref": "feature/branch-7",
+     "sha": "44f124b8bf61e4a0de3e63c63a06cf49ed53759d"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-24T08:27:54Z",
+  "updated_at": "2026-11-24T09:27:53Z",
+  "started_at": "2026-11-24T09:14:43Z",
+  "completed_at": "2026-11-24T09:27:53Z"
+ },
+ {
+  "id": 282,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/282/attempts/1",
+  "display_title": "Change for run 201",
+  "path": "ci.yml@refs/pull/69/head",
+  "event": "pull_request",
+  "run_attempt": 2,
+  "run_number": 201,
+  "head_sha": "44f124b8bf61e4a0de3e63c63a06cf49ed53759d",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 70,
+    "number": 69,
+    "head": {
+     "ref": "feature/branch-7",
+     "sha": "44f124b8bf61e4a0de3e63c63a06cf49ed53759d"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-24T08:27:54Z",
+  "updated_at": "2026-11-24T09:27:53Z",
+  "started_at": "2026-11-24T08:53:25Z",
+  "completed_at": "2026-11-24T09:03:19Z"
+ },
+ {
+  "id": 282,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 201",
+  "path": "ci.yml@refs/pull/69/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 201,
+  "head_sha": "44f124b8bf61e4a0de3e63c63a06cf49ed53759d",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 70,
+    "number": 69,
+    "head": {
+     "ref": "feature/branch-7",
+     "sha": "44f124b8bf61e4a0de3e63c63a06cf49ed53759d"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-24T08:27:54Z",
+  "updated_at": "2026-11-24T09:27:53Z",
+  "started_at": "2026-11-24T08:27:57Z",
+  "completed_at": "2026-11-24T08:40:08Z"
+ },
+ {
+  "id": 281,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/281/attempts/3",
+  "display_title": "Change for run 200",
+  "path": "ci.yml@refs/pull/68/head",
+  "event": "pull_request",
+  "run_attempt": 4,
+  "run_number": 200,
+  "head_sha": "d3c96d0665f4db00fa883815637d72c92b96c4be",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 69,
+    "number": 68,
+    "head": {
+     "ref": "feature/branch-8",
+     "sha": "d3c96d0665f4db00fa883815637d72c92b96c4be"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-24T07:55:08Z",
+  "updated_at": "2026-11-24T09:14:11Z",
+  "started_at": "2026-11-24T09:04:28Z",
+  "completed_at": "2026-11-24T09:14:11Z"
+ },
+ {
+  "id": 281,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/281/attempts/2",
+  "display_title": "Change for run 200",
+  "path": "ci.yml@refs/pull/68/head",
+  "event": "pull_request",
+  "run_attempt": 3,
+  "run_number": 200,
+  "head_sha": "d3c96d0665f4db00fa883815637d72c92b96c4be",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 69,
+    "number": 68,
+    "head": {
+     "ref": "feature/branch-8",
+     "sha": "d3c96d0665f4db00fa883815637d72c92b96c4be"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-24T07:55:08Z",
+  "updated_at": "2026-11-24T09:14:11Z",
+  "started_at": "2026-11-24T08:41:34Z",
+  "completed_at": "2026-11-24T08:53:11Z"
+ },
+ {
+  "id": 281,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/281/attempts/1",
+  "display_title": "Change for run 200",
+  "path": "ci.yml@refs/pull/68/head",
+  "event": "pull_request",
+  "run_attempt": 2,
+  "run_number": 200,
+  "head_sha": "d3c96d0665f4db00fa883815637d72c92b96c4be",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 69,
+    "number": 68,
+    "head": {
+     "ref": "feature/branch-8",
+     "sha": "d3c96d0665f4db00fa883815637d72c92b96c4be"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-24T07:55:08Z",
+  "updated_at": "2026-11-24T09:14:11Z",
+  "started_at": "2026-11-24T08:20:39Z",
+  "completed_at": "2026-11-24T08:36:04Z"
+ },
+ {
+  "id": 281,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 200",
+  "path": "ci.yml@refs/pull/68/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 200,
+  "head_sha": "d3c96d0665f4db00fa883815637d72c92b96c4be",
+  "status": "completed",
+  "conclusion": "failure",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 69,
+    "number": 68,
+    "head": {
+     "ref": "feature/branch-8",
+     "sha": "d3c96d0665f4db00fa883815637d72c92b96c4be"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-24T07:55:08Z",
+  "updated_at": "2026-11-24T09:14:11Z",
+  "started_at": "2026-11-24T07:55:13Z",
+  "completed_at": "2026-11-24T07:58:30Z"
+ },
+ {
+  "id": 265,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/265/attempts/2",
+  "display_title": "Change for run 193",
+  "path": "ci.yml@refs/pull/61/head",
+  "event": "pull_request",
+  "run_attempt": 3,
+  "run_number": 193,
+  "head_sha": "e2e81c5b046fdf24e065dfa19af37f6ca39ab00c",
+  "status": "completed",
+  "conclusion": "success",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 61,
+    "number": 61,
+    "head": {
+     "ref": "feature/branch-9",
+     "sha": "e2e81c5b046fdf24e065dfa19af37f6ca39ab00c"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-23T10:29:23Z",
+  "updated_at": "2026-11-23T12:09:57Z",
+  "started_at": "2026-11-23T11:55:28Z",
+  "completed_at": "2026-11-23T12:09:57Z"
+ },
+ {
+  "id": 265,
+  "previous_attempt_url": "https://gitea.example/api/v1/repos/demo/app/actions/runs/265/attempts/1",
+  "display_title": "Change for run 193",
+  "path": "ci.yml@refs/pull/61/head",
+  "event": "pull_request",
+  "run_attempt": 2,
+  "run_number": 193,
+  "head_sha": "e2e81c5b046fdf24e065dfa19af37f6ca39ab00c",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 61,
+    "number": 61,
+    "head": {
+     "ref": "feature/branch-9",
+     "sha": "e2e81c5b046fdf24e065dfa19af37f6ca39ab00c"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-23T10:29:23Z",
+  "updated_at": "2026-11-23T12:09:57Z",
+  "started_at": "2026-11-23T11:25:41Z",
+  "completed_at": "2026-11-23T11:54:56Z"
+ },
+ {
+  "id": 265,
+  "previous_attempt_url": null,
+  "display_title": "Change for run 193",
+  "path": "ci.yml@refs/pull/61/head",
+  "event": "pull_request",
+  "run_attempt": 1,
+  "run_number": 193,
+  "head_sha": "e2e81c5b046fdf24e065dfa19af37f6ca39ab00c",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "trigger_actor": {
+   "id": 2,
+   "login": "user",
+   "type": "User"
+  },
+  "repository": {
+   "id": 4,
+   "name": "app",
+   "full_name": "demo/app",
+   "owner": {
+    "login": "demo"
+   }
+  },
+  "pull_requests": [
+   {
+    "id": 61,
+    "number": 61,
+    "head": {
+     "ref": "feature/branch-9",
+     "sha": "e2e81c5b046fdf24e065dfa19af37f6ca39ab00c"
+    },
+    "base": {
+     "ref": "main",
+     "sha": "dda7633cdbeb6a159a2fc2bfb76fb5cd1320d398"
+    }
+   }
+  ],
+  "created_at": "2026-11-23T10:29:23Z",
+  "updated_at": "2026-11-23T12:09:57Z",
+  "started_at": "2026-11-23T10:29:27Z",
+  "completed_at": "2026-11-23T11:25:12Z"
+ }
+]
