@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Records a small, scrubbed slice of one repo's Gitea Actions data into test/fixtures/.
-// Usage: GITEA_URL=http://localhost:3030 GITEA_TOKEN=... node scripts/record-fixtures.mjs [owner/repo]
+// Usage: GITEA_URL=http://localhost:3030 GITEA_TOKEN=... node scripts/record-fixtures.mjs owner/repo
 // The token is only sent as a header and never written anywhere. Output is made safe to publish:
 // host, owner, repo, people, branches, titles and log secrets are replaced by placeholders.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -13,7 +13,11 @@ if (!token) {
   console.error("GITEA_TOKEN is not set");
   process.exit(1);
 }
-const repoFull = process.argv[2] ?? "root/Bindery";
+const repoFull = process.argv[2];
+if (!repoFull?.includes("/")) {
+  console.error("Usage: node scripts/record-fixtures.mjs owner/repo");
+  process.exit(1);
+}
 const [owner, repo] = repoFull.split("/");
 const out = join(dirname(fileURLToPath(import.meta.url)), "..", "test", "fixtures");
 const api = `${base}/api/v1`;
