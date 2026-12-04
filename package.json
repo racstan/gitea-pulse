@@ -46,8 +46,8 @@
   "license": "PolyForm-Noncommercial-1.0.0",
   "funding": "https://buymeacoffee.com/rachitasthana",
   "devDependencies": {
-    "@types/node": "^22.20.7",
-    "typescript": "^5.9.3",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "dependencies": {
