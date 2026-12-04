@@ -11,7 +11,7 @@ export interface Signature {
 
 const ANSI = /\u001b\[[0-9;?]*[ -/]*[@-~]/g;
 const LEADING_TIMESTAMP = /^\s*\d{4}-\d\d-\d\dT[\d:.]+Z?\s?/;
-const ERROR_LINE = /error|fail|exception|exit ?code|fatal|panic|denied|refused|\b\btimed? ?out\b\b|cannot|could not|unable to/i;
+const ERROR_LINE = /error|fail|exception|exit ?code|fatal|panic|denied|refused|\btimed? ?out\b|cannot|could not|unable to/i;
 // Lines the Actions runner itself adds to every failed job: they say nothing about the cause.
 const WRAPPER_LINE = /^\s*at\s|Job failed|^\s*❌|Failure - |^exitcode '|^\s*shell:|^\s*(?:🐳|✅|⭐|🚀)|Cleaning up container|Removed container|\[command\]/;
 
