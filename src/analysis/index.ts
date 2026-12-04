@@ -11,6 +11,7 @@ import { slowJobs, slowSteps, type SlowJob, type SlowStep } from "./slowness.js"
 export * from "./common.js";
 export * from "./failures.js";
 export * from "./flaky.js";
+export * from "./history.js";
 export * from "./passrate.js";
 export * from "./queue.js";
 export * from "./signature.js";

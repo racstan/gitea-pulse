@@ -19,6 +19,7 @@
   "types": "dist/index.d.ts",
   "files": [
     "dist",
+    "dashboard",
     "README.md",
     "LICENSE.md"
   ],

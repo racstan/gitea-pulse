@@ -7,6 +7,7 @@ import { buildReport, parseSince } from "./analysis/index.js";
 import { GiteaClient } from "./gitea/client.js";
 import { VERSION } from "./index.js";
 import { formatReport } from "./report.js";
+import { createDashboardServer } from "./server/server.js";
 import { Store } from "./store/store.js";
 import { syncAll } from "./sync.js";
 
@@ -15,8 +16,9 @@ export const HELP = `gitea-pulse ${VERSION}: insights into Gitea Actions CI
 Usage:
   gitea-pulse sync [options]      Pull run and job history from the Gitea API into a local SQLite file
   gitea-pulse report [options]    Print flaky jobs, slow steps, failure causes, pass rates and runner load
+  gitea-pulse serve [options]     Open a local dashboard with charts per repo, failure groups and runner usage
 
-Options for both:
+Options for all:
   --db <file>       SQLite file to use (default ./gitea-pulse.sqlite)
   --repo <o/r>      Only this repository (default: every repository the token can see)
 
@@ -28,6 +30,10 @@ Options for report:
   --since <when>    Only recent history: 30d, 12h, 2w, 3m or a date like 2026-01-31 (default: all)
   --limit <n>       Rows per section (default 10)
   --json            Print the report as JSON for scripts
+
+Options for serve:
+  --port <n>        Port to listen on (default 4848)
+  --host <addr>     Address to bind (default 127.0.0.1, only this computer)
 
   -h, --help        Show this help
   -v, --version     Show the version
@@ -43,6 +49,8 @@ export interface Deps {
   now?: () => Date;
   /** Request spacing for sync; tests set 0. */
   minGapMs?: number;
+  /** Called once the dashboard listens, with its URL and a function that stops it (tests use it). */
+  onServe?: (url: string, stop: () => void) => void;
 }
 
 const DEFAULT_DB = "./gitea-pulse.sqlite";
@@ -64,6 +72,8 @@ export async function main(argv: string[], out: (text: string) => void = (t) => 
         since: { type: "string" },
         limit: { type: "string" },
         json: { type: "boolean" },
+        port: { type: "string" },
+        host: { type: "string" },
       },
     });
   } catch (err) {
@@ -116,6 +126,47 @@ export async function main(argv: string[], out: (text: string) => void = (t) => 
         } finally {
           store.close();
         }
+      }
+      case "serve": {
+        if (!existsSync(dbPath)) {
+          out(`No data at ${dbPath}. Run "gitea-pulse sync" first.\n`);
+          return 1;
+        }
+        const port = values.port === undefined ? 4848 : Number(values.port);
+        if (!Number.isInteger(port) || port < 0 || port > 65535) {
+          out(`--port must be a whole number from 0 to 65535, got "${values.port}".\n`);
+          return 2;
+        }
+        const host = values.host ?? "127.0.0.1";
+        const store = new Store(dbPath);
+        const server = createDashboardServer(store, { host, ...(deps.now ? { now: deps.now } : {}) });
+        try {
+          await new Promise<void>((resolve, reject) => {
+            server.once("error", reject);
+            server.listen(port, host, () => resolve());
+          });
+        } catch (err) {
+          store.close();
+          const code = (err as NodeJS.ErrnoException).code;
+          out(code === "EADDRINUSE" ? `Port ${port} is already in use. Try --port ${port + 1}.\n` : `Error: ${(err as Error).message}\n`);
+          return 1;
+        }
+        const address = server.address();
+        const shownHost = host === "0.0.0.0" || host === "::" ? "localhost" : host.includes(":") ? `[${host}]` : host;
+        const url = `http://${shownHost}:${typeof address === "object" && address ? address.port : port}/`;
+        out(`gitea-pulse dashboard: ${url}  (reading ${dbPath}; Ctrl+C stops it)\n`);
+        if (!["127.0.0.1", "localhost", "::1"].includes(host)) out("Note: bound to a non-local address, so other computers can open this dashboard. It has no login.\n");
+        const stopped = new Promise<void>((resolve) => server.once("close", () => resolve()));
+        const stop = () => {
+          server.close();
+          server.closeAllConnections();
+        };
+        process.once("SIGINT", stop);
+        deps.onServe?.(url, stop);
+        await stopped;
+        process.off("SIGINT", stop);
+        store.close();
+        return 0;
       }
       default:
         out(`Unknown command: ${command}\n\n${HELP}`);

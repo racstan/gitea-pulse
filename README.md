@@ -15,12 +15,12 @@
 
 <p align="center"><b>Free for personal use.</b> Using it in a business, or selling, hosting or building a product on it, needs a license from the author, which may come with a fee that we agree on together: <a href="https://github.com/racstan/gitea-pulse/issues/new?template=commercial_license.yml">ask for one</a>.</p>
 
-> **Status:** early work, not on npm yet. The `sync` and `report` commands work; the dashboard and MCP server come next.
+> **Status:** early work, not on npm yet. The `sync`, `report` and `serve` commands work; the MCP server comes next.
 
 ## Three ways to use it
 
 - **CLI:** `gitea-pulse sync` pulls history; `gitea-pulse report` prints flaky jobs, slowest jobs and steps with their trend, top failure causes, pass rate per repo, branch and workflow, queue wait and runner load.
-- **Local dashboard** (planned): `gitea-pulse serve` shows charts per repo, failure groups and runner usage in your browser.
+- **Local dashboard:** `gitea-pulse serve` shows charts per repo, failure groups and runner usage in your browser.
 - **MCP server** (planned): lets an AI agent ask "why did run X fail?" or "is job Y flaky?" before it re-runs CI.
 
 ## Getting started
@@ -32,6 +32,7 @@ export GITEA_URL=http://localhost:3000
 export GITEA_TOKEN=...            # a token with read access to repositories
 npx gitea-pulse sync              # every repository the token can see; stores history in ./gitea-pulse.sqlite
 npx gitea-pulse report            # flaky jobs, slow steps, failure causes, pass rates, queue wait, runner load
+npx gitea-pulse serve             # the same as a local web page at http://127.0.0.1:4848/
 ```
 
 Useful options (see `gitea-pulse --help`):
@@ -41,7 +42,10 @@ npx gitea-pulse sync --repo owner/name        # one repository
 npx gitea-pulse report --repo owner/name --since 30d --limit 5
 npx gitea-pulse report --json                 # the same data for scripts
 npx gitea-pulse report --db other.sqlite      # use another database file
+npx gitea-pulse serve --port 5000             # dashboard on another port
 ```
+
+The dashboard only listens on your own computer (127.0.0.1) unless you pass `--host`; it has no login, so don't expose it to a network you don't trust. Pick a repository and a time range at the top; the address keeps them, so you can bookmark a view.
 
 The first sync reads all history (a few hundred runs take about a minute; requests are spaced out on purpose). After that a sync only fetches what is new, so run it as often as you like, for example from cron. The token is only sent to your Gitea and is never printed.
 
@@ -50,6 +54,7 @@ The first sync reads all history (a few hundred runs take about a minute; reques
 - **Flaky jobs:** the same commit and job failed and then passed, on a re-run or a later attempt. Jobs are scored by how often that happens.
 - **Failure causes:** for failed jobs only, the error lines before the failure are cleaned of paths, numbers and timestamps into a signature, and failures are grouped by it.
 - **Slowness:** median and 95th-percentile time per job and step, over time. Queue wait is the time from a job being created to it starting.
+- **Runner usage:** busy time is wall-clock time with at least one job running, so jobs running side by side count once; job time adds them all up.
 - **Sync is incremental:** it remembers how far it got per repository and stays well under the API's rate limits.
 
 ## License
