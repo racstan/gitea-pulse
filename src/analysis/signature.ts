@@ -11,9 +11,9 @@ export interface Signature {
 
 const ANSI = /\u001b\[[0-9;?]*[ -/]*[@-~]/g;
 const LEADING_TIMESTAMP = /^\s*\d{4}-\d\d-\d\dT[\d:.]+Z?\s?/;
-const ERROR_LINE = /error|fail|exception|exit ?code|fatal|panic|denied|refused|timed? ?out|cannot|could not|unable to/i;
+const ERROR_LINE = /error|fail|exception|exit ?code|fatal|panic|denied|refused|timed? ?out|cannot|could not|unable to/i;
 // Lines the Actions runner itself adds to every failed job: they say nothing about the cause.
-const WRAPPER_LINE = /Job failed|^\s*❌|Failure - |^exitcode '|^\s*shell:|^\s*(?:🐳|✅|⭐|🚀)|Cleaning up container|Removed container|\[command\]/;
+const WRAPPER_LINE = /^\s*at\s|Job failed|^\s*❌|Failure - |^exitcode '|^\s*shell:|^\s*(?:🐳|✅|⭐|🚀)|Cleaning up container|Removed container|\[command\]/;
 
 export function stripAnsi(s: string): string {
   return s.replace(ANSI, "");
@@ -44,30 +44,35 @@ function cleanLines(log: string): string[] {
     .filter((l) => l.trim() !== "");
 }
 
+/** How many non-empty lines before the failure marker are searched for the cause. */
+const WINDOW = 60;
+
 /**
- * Picks the lines that explain a failure: the first few lines that look like errors, skipping the
- * runner's own wrapper lines. With none, the name of the failed step, else the last few non-empty lines.
+ * Picks the lines that explain a failure. The runner prints the failing step's output right before
+ * its "Failure - <step>" line, so only the last WINDOW lines before it are searched, skipping the
+ * runner's own wrapper lines. Of the error-looking lines found, the first and the last ones are
+ * kept (the root cause usually comes first, the summary last). With none, the name of the failed
+ * step, else the last few non-empty lines.
  */
 export function extractErrorLines(log: string, max = 3): string[] {
   const lines = cleanLines(log);
   const marker = lines.findIndex((l) => /^\s*❌|Failure - /.test(l));
-  const body = lines.filter((l) => !WRAPPER_LINE.test(l));
-  const errors: string[] = [];
+  const end = marker === -1 ? lines.length : marker;
+  const window = lines.slice(Math.max(0, end - WINDOW), end).filter((l) => !WRAPPER_LINE.test(l));
+  const matches: string[] = [];
   const seen = new Set<string>();
-  for (const l of body) {
+  for (const l of window) {
     if (!ERROR_LINE.test(l)) continue;
     const key = normalizeLine(l);
     if (seen.has(key)) continue;
     seen.add(key);
-    errors.push(l.trim());
-    if (errors.length === max) break;
+    matches.push(l.trim());
   }
-  if (errors.length > 0) return errors;
+  if (matches.length > 0) return matches.length <= max ? matches : [matches[0]!, ...matches.slice(-(max - 1))];
   // No error-looking line: name the failed step, which is stable across runs, else use the tail.
   const step = marker === -1 ? undefined : lines[marker]!.match(/Failure - (?:Main )?(.+)$/)?.[1];
   if (step) return [`Step failed: ${step.trim()}`];
-  const before = marker === -1 ? lines : lines.slice(0, marker);
-  return before.filter((l) => !WRAPPER_LINE.test(l)).slice(-max).map((l) => l.trim());
+  return window.slice(-max).map((l) => l.trim());
 }
 
 export function computeSignature(log: string, max = 3): Signature {

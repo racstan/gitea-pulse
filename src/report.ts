@@ -103,8 +103,8 @@ export function formatReport(r: ReportData): string {
       "one count per run, by its final attempt; cancelled runs are not in the rate",
     ),
   );
-  out.push(section("Pass rate by branch", r.passRate.byBranch.length ? table(rateCols("branch"), rateRows(r.passRate.byBranch, (p) => `${clip(p.branch ?? "", 36)} (${p.repo})`)) : null));
-  out.push(section("Pass rate by workflow", r.passRate.byWorkflow.length ? table(rateCols("workflow"), rateRows(r.passRate.byWorkflow, (p) => `${p.workflow} (${p.repo})`)) : null));
+  out.push(section("Pass rate by branch", r.passRate.byBranch.length ? table(rateCols("branch"), rateRows(r.passRate.byBranch, (p) => (r.filter.repo ? clip(p.branch ?? "", 48) : `${clip(p.branch ?? "", 36)} (${p.repo})`))) : null));
+  out.push(section("Pass rate by workflow", r.passRate.byWorkflow.length ? table(rateCols("workflow"), rateRows(r.passRate.byWorkflow, (p) => (r.filter.repo ? (p.workflow ?? "") : `${p.workflow} (${p.repo})`))) : null));
 
   const q = r.queue;
   out.push(

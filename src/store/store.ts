@@ -21,6 +21,11 @@ export function parseRunPath(run: ApiRun): { workflow: string; branch: string | 
   return { workflow, branch };
 }
 
+/** Gitea sends 0001-01-01 or 1970-01-01 for "never happened" (a job that was cancelled before it started). */
+function ts(v: string | null | undefined): string | null {
+  return v && v >= "2000" ? v : null;
+}
+
 export class Store {
   readonly db: DatabaseSync;
 
@@ -67,7 +72,7 @@ export class Store {
            head_sha = excluded.head_sha, status = excluded.status, conclusion = excluded.conclusion,
            created_at = excluded.created_at, started_at = excluded.started_at, completed_at = excluded.completed_at`,
       )
-      .run(repo, run.id, run.run_attempt, run.run_number, workflow, run.event, branch, run.head_sha, run.status, run.conclusion ?? null, run.created_at ?? null, run.started_at ?? null, run.completed_at ?? null);
+      .run(repo, run.id, run.run_attempt, run.run_number, workflow, run.event, branch, run.head_sha, run.status, run.conclusion ?? null, ts(run.created_at), ts(run.started_at), ts(run.completed_at));
   }
 
   upsertJob(repo: string, workflow: string, job: ApiJob): void {
@@ -80,13 +85,13 @@ export class Store {
            conclusion = excluded.conclusion, runner_id = excluded.runner_id, runner_name = excluded.runner_name,
            created_at = excluded.created_at, started_at = excluded.started_at, completed_at = excluded.completed_at`,
       )
-      .run(job.id, repo, job.run_id, job.run_attempt, workflow, job.name, job.head_sha, job.status, job.conclusion ?? null, job.runner_id ?? null, job.runner_name ?? null, job.created_at ?? null, job.started_at ?? null, job.completed_at ?? null);
+      .run(job.id, repo, job.run_id, job.run_attempt, workflow, job.name, job.head_sha, job.status, job.conclusion ?? null, job.runner_id || null, job.runner_name || null, ts(job.created_at), ts(job.started_at), ts(job.completed_at));
     const step = this.db.prepare(
       `INSERT INTO steps (job_id, number, name, status, conclusion, started_at, completed_at) VALUES (?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(job_id, number) DO UPDATE SET name = excluded.name, status = excluded.status, conclusion = excluded.conclusion,
          started_at = excluded.started_at, completed_at = excluded.completed_at`,
     );
-    for (const s of job.steps ?? []) step.run(job.id, s.number, s.name, s.status, s.conclusion ?? null, s.started_at ?? null, s.completed_at ?? null);
+    for (const s of job.steps ?? []) step.run(job.id, s.number, s.name, s.status, s.conclusion ?? null, ts(s.started_at), ts(s.completed_at));
     if (job.runner_id) this.upsertRunner({ id: job.runner_id, name: job.runner_name ?? `runner-${job.runner_id}` }, false);
   }
 
