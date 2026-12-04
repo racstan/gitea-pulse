@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildReport, flakyJobs, parseSince, passRates, percentile, queueWait, runnerLoad, slowJobs, slowSteps, topFailures, weekStart } from "../src/analysis/index.js";
+import { buildReport, flakyJobs, intervalUnion, signatureOf, parseSince, passRates, percentile, queueWait, runnerLoad, slowJobs, slowSteps, topFailures, weekStart } from "../src/analysis/index.js";
 import { GiteaClient } from "../src/gitea/client.js";
 import type { ApiJob, ApiRun } from "../src/gitea/types.js";
 import { Store } from "../src/store/store.js";
@@ -121,9 +121,12 @@ describe("failure signatures", () => {
       s.saveFailure(j.id, repo, sig, [`error ${sig}`]);
     });
     const groups = topFailures(s.db);
-    expect(groups.map((g) => [g.signature, g.count])).toEqual([["sigX", 2], ["sigY", 1]]);
+    // Signatures are recomputed from the stored sample on read.
+    const X = signatureOf(["error sigX"]);
+    const Y = signatureOf(["error sigY"]);
+    expect(groups.map((g) => [g.signature, g.count])).toEqual([[X, 2], [Y, 1]]);
     expect(groups[0]).toMatchObject({ repos: ["o/a", "o/b"], lastSeen: "2026-03-05T10:00:00Z", sample: ["error sigX"] });
-    expect(topFailures(s.db, { repo: "o/a" }).map((g) => g.signature)).toEqual(["sigY", "sigX"]) // tied on count, newest first;
+    expect(topFailures(s.db, { repo: "o/a" }).map((g) => g.signature)).toEqual([Y, X]) // tied on count, newest first;
     expect(topFailures(s.db, { since: "2026-03-04T00:00:00Z" })).toHaveLength(1);
   });
 });
@@ -137,11 +140,23 @@ describe("pass rate", () => {
     put(s, "o/r", run({ id: 3, conclusion: "cancelled", path: "ci.yml@refs/heads/dev" }), []);
     put(s, "o/r", run({ id: 4, path: "nightly.yml@refs/heads/main" }), []);
     put(s, "o/q", run({ id: 5 }), []);
-    const p = passRates(s.db);
+    const p = passRates(s.db, {}, { minRuns: 1 });
     expect(p.byRepo.find((r) => r.repo === "o/r")).toMatchObject({ total: 4, success: 2, failure: 1, cancelled: 1, passRate: 0.667 });
     expect(p.byBranch.find((r) => r.repo === "o/r" && r.branch === "dev")).toMatchObject({ total: 2, failure: 1, cancelled: 1, passRate: 0 });
     expect(p.byWorkflow.find((r) => r.workflow === "nightly.yml")).toMatchObject({ total: 1, passRate: 1 });
     expect(passRates(s.db, { repo: "o/q" }).byRepo).toHaveLength(1);
+  });
+
+  it("leaves out branches and workflows with fewer runs than the minimum, but keeps every repo", () => {
+    const s = new Store();
+    put(s, "o/r", run({ id: 1, conclusion: "failure", path: "ci.yml@refs/heads/one-off" }), []);
+    for (const id of [2, 3, 4]) put(s, "o/r", run({ id }), []);
+    put(s, "o/q", run({ id: 5 }), []);
+    const p = passRates(s.db); // default minimum of 3 runs
+    expect(p.byBranch.map((b) => b.branch)).toEqual(["main"]);
+    expect(p.byWorkflow.map((w) => w.total)).toEqual([4]);
+    expect(p.byRepo).toHaveLength(2);
+    expect(passRates(s.db, { repo: "o/r" }, { minRuns: 1 }).byBranch.map((b) => b.branch)).toEqual(["one-off", "main"]);
   });
 });
 
@@ -169,10 +184,33 @@ describe("queue wait and runner load", () => {
     ]);
     put(s, "o/r", r2, [job(r2, { runner_id: 1, runner_name: "alpha", started_at: "2026-03-03T09:00:00Z", completed_at: "2026-03-03T09:02:00Z" })]);
     const load = runnerLoad(s.db);
-    expect(load.perRunner[0]).toMatchObject({ runner: "alpha", jobs: 3, busySeconds: 1020, activeDays: 2, busiestDay: "2026-03-02", busiestDaySeconds: 900 });
+    expect(load.perRunner[0]).toMatchObject({ runner: "alpha", jobs: 3, busySeconds: 1020, jobSeconds: 1020, peakConcurrent: 1, activeDays: 2, busiestDay: "2026-03-02", busiestDaySeconds: 900 });
     expect(load.perRunner[1]).toMatchObject({ runner: "beta", jobs: 1, busySeconds: 60 });
     expect(load.daily[0]).toMatchObject({ day: "2026-03-03" });
     expect(load.daily.find((d) => d.day === "2026-03-02" && d.runner === "alpha")).toMatchObject({ jobs: 2, busySeconds: 900 });
+  });
+});
+
+describe("runner busy time with jobs at the same time", () => {
+  it("counts overlapping jobs once as busy time, keeps their sum as job time and the peak", () => {
+    const s = new Store();
+    const r = run({ id: 40 });
+    const at = (hm: string) => `2026-03-02T${hm}:00Z`;
+    put(s, "o/r", r, [
+      job(r, { runner_name: "cap4", started_at: at("10:00"), completed_at: at("10:30") }),
+      job(r, { runner_name: "cap4", started_at: at("10:10"), completed_at: at("10:40") }),
+      job(r, { runner_name: "cap4", started_at: at("10:20"), completed_at: at("10:25") }),
+      job(r, { runner_name: "cap4", started_at: at("12:00"), completed_at: at("12:10") }),
+      // Starts late in the day: only the part before midnight counts for that day.
+      job(r, { runner_name: "cap4", started_at: "2026-03-02T23:50:00Z", completed_at: "2026-03-03T00:20:00Z" }),
+    ]);
+    const day = runnerLoad(s.db).daily[0]!;
+    expect(day).toMatchObject({ day: "2026-03-02", jobs: 5, busySeconds: (40 + 10 + 10) * 60, jobSeconds: (30 + 30 + 5 + 10 + 30) * 60, peakConcurrent: 3 });
+  });
+
+  it("intervalUnion merges touching and nested spans", () => {
+    expect(intervalUnion([[0, 1000], [1000, 2000], [200, 300]])).toEqual({ seconds: 2, peak: 2 });
+    expect(intervalUnion([])).toEqual({ seconds: 0, peak: 0 });
   });
 });
 

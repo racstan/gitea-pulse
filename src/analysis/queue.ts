@@ -29,7 +29,12 @@ export function queueWait(db: DatabaseSync, f: Filter = {}): QueueWait {
 export interface RunnerLoad {
   runner: string;
   jobs: number;
+  /** Wall-clock time with at least one job running (jobs running at the same time count once). */
   busySeconds: number;
+  /** Sum of all job durations; above busySeconds when the runner ran jobs at the same time. */
+  jobSeconds: number;
+  /** Most jobs seen running at the same moment. */
+  peakConcurrent: number;
   /** Days on which the runner ran at least one job. */
   activeDays: number;
   busiestDay: string | null;
@@ -40,7 +45,29 @@ export interface RunnerDay {
   day: string;
   runner: string;
   jobs: number;
+  /** Wall-clock time with at least one job running; at most a day. */
   busySeconds: number;
+  /** Sum of all job durations. */
+  jobSeconds: number;
+  peakConcurrent: number;
+}
+
+/** Length of the union of [start, end) intervals in seconds, and the most that overlap at once. */
+export function intervalUnion(intervals: Array<[number, number]>): { seconds: number; peak: number } {
+  const edges: Array<[number, number]> = [];
+  for (const [a, b] of intervals) if (b > a) edges.push([a, 1], [b, -1]);
+  edges.sort((x, y) => x[0] - y[0] || x[1] - y[1]); // ends before starts at the same instant
+  let open = 0;
+  let peak = 0;
+  let from = 0;
+  let total = 0;
+  for (const [t, d] of edges) {
+    if (open === 0 && d === 1) from = t;
+    open += d;
+    peak = Math.max(peak, open);
+    if (open === 0) total += t - from;
+  }
+  return { seconds: total / 1000, peak };
 }
 
 export interface RunnerLoadReport {
@@ -55,19 +82,36 @@ export function runnerLoad(db: DatabaseSync, f: Filter = {}): RunnerLoadReport {
     .prepare(`SELECT runner_id, runner_name, started_at, completed_at FROM jobs WHERE runner_id IS NOT NULL AND started_at IS NOT NULL${c.sql}`)
     .all(...c.params) as Array<{ runner_id: number; runner_name: string | null; started_at: string; completed_at: string | null }>;
   const days = new Map<string, RunnerDay>();
+  const spans = new Map<string, Array<[number, number]>>();
   for (const r of rows) {
     const runner = r.runner_name ?? `runner-${r.runner_id}`;
     const day = r.started_at.slice(0, 10);
     const key = `${runner}|${day}`;
-    const d = days.get(key) ?? days.set(key, { day, runner, jobs: 0, busySeconds: 0 }).get(key)!;
+    const d = days.get(key) ?? days.set(key, { day, runner, jobs: 0, busySeconds: 0, jobSeconds: 0, peakConcurrent: 0 }).get(key)!;
     d.jobs++;
-    d.busySeconds += secondsBetween(r.started_at, r.completed_at) ?? 0;
+    const secs = secondsBetween(r.started_at, r.completed_at);
+    if (secs === null) continue;
+    d.jobSeconds += secs;
+    // A job is counted on the day it started; its time is clipped to the end of that day.
+    const start = Date.parse(r.started_at);
+    const dayEnd = Date.parse(`${day}T00:00:00Z`) + 86_400_000;
+    (spans.get(key) ?? spans.set(key, []).get(key)!).push([start, Math.min(start + secs * 1000, dayEnd)]);
+  }
+  for (const [key, d] of days) {
+    const u = intervalUnion(spans.get(key) ?? []);
+    d.busySeconds = round(u.seconds, 0);
+    d.jobSeconds = round(d.jobSeconds, 0);
+    d.peakConcurrent = u.peak;
   }
   const perRunner = new Map<string, RunnerLoad>();
   for (const d of days.values()) {
-    const p = perRunner.get(d.runner) ?? perRunner.set(d.runner, { runner: d.runner, jobs: 0, busySeconds: 0, activeDays: 0, busiestDay: null, busiestDaySeconds: 0 }).get(d.runner)!;
+    const p =
+      perRunner.get(d.runner) ??
+      perRunner.set(d.runner, { runner: d.runner, jobs: 0, busySeconds: 0, jobSeconds: 0, peakConcurrent: 0, activeDays: 0, busiestDay: null, busiestDaySeconds: 0 }).get(d.runner)!;
     p.jobs += d.jobs;
     p.busySeconds += d.busySeconds;
+    p.jobSeconds += d.jobSeconds;
+    p.peakConcurrent = Math.max(p.peakConcurrent, d.peakConcurrent);
     p.activeDays++;
     if (d.busySeconds > p.busiestDaySeconds) {
       p.busiestDaySeconds = d.busySeconds;

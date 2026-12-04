@@ -33,6 +33,9 @@ export function normalizeLine(line: string): string {
     .replace(/\b[0-9a-f]{12,}\b/gi, "<hex>")
     .replace(/\b(?:tmp|temp)[\w.-]*\b/gi, "<tmp>")
     .replace(/\d+(?:\.\d+)*/g, "<n>")
+    // "1 style issue" and "2 style issues" are the same cause: fold plural endings.
+    .replace(/\b([A-Za-z]+?(?:ch|sh|x|ss|z))es\b/g, "$1")
+    .replace(/\b([A-Za-z]{2,}[a-rt-zA-RT-Z])s\b/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -75,9 +78,17 @@ export function extractErrorLines(log: string, max = 3): string[] {
   return window.slice(-max).map((l) => l.trim());
 }
 
-export function computeSignature(log: string, max = 3): Signature {
-  const sample = extractErrorLines(log, max);
+/**
+ * The signature of stored sample lines. Analyses call this on read, so a change to normalizeLine
+ * regroups failures that were synced before it, without a re-sync.
+ */
+export function signatureOf(sample: string[]): string {
   const normalized = [...new Set(sample.map(normalizeLine))].filter((l) => l !== "");
   const key = normalized.length > 0 ? normalized.join("\n") : "unknown failure";
-  return { signature: createHash("sha256").update(key).digest("hex").slice(0, 16), sample: sample.map((l) => l.slice(0, 300)) };
+  return createHash("sha256").update(key).digest("hex").slice(0, 16);
+}
+
+export function computeSignature(log: string, max = 3): Signature {
+  const sample = extractErrorLines(log, max).map((l) => l.slice(0, 300));
+  return { signature: signatureOf(sample), sample };
 }

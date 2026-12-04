@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeSignature, extractErrorLines, normalizeLine, stripAnsi } from "../src/analysis/signature.js";
+import { computeSignature, extractErrorLines, signatureOf, normalizeLine, stripAnsi } from "../src/analysis/signature.js";
 import { loadFixtures } from "./helpers/fake-gitea.js";
 
 const logs = loadFixtures().logs;
@@ -74,4 +74,18 @@ describe("computeSignature", () => {
   it("handles an empty log", () => {
     expect(computeSignature("").signature).toMatch(/^[0-9a-f]{16}$/);
   });
+
+describe("plural folding", () => {
+  it("groups '1 style issue' with '2 style issues'", () => {
+    expect(normalizeLine("Found 2 style issues")).toBe(normalizeLine("Found 1 style issue"));
+    expect(normalizeLine("3 matches")).toBe(normalizeLine("1 match"));
+    expect(computeSignature("Error: 2 style issues found").signature).toBe(computeSignature("Error: 1 style issue found").signature);
+    expect(normalizeLine("process failed: class pass")).toBe("process failed: class pass");
+  });
+  it("signatureOf the stored sample equals the computed signature", () => {
+    const sig = computeSignature("x\nError: 5 tests failed\n");
+    expect(signatureOf(sig.sample)).toBe(sig.signature);
+  });
+});
+
 });

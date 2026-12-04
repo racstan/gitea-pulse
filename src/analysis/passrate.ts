@@ -44,6 +44,18 @@ function rollup(db: DatabaseSync, f: Filter, dims: Array<"branch" | "workflow">)
     .sort((a, b) => (a.passRate ?? 2) - (b.passRate ?? 2) || b.total - a.total);
 }
 
-export function passRates(db: DatabaseSync, f: Filter = {}): PassRates {
-  return { byRepo: rollup(db, f, []), byBranch: rollup(db, f, ["branch"]), byWorkflow: rollup(db, f, ["workflow"]) };
+export interface PassRateOptions {
+  /**
+   * Branches and workflows with fewer completed runs than this are left out, so a branch with one
+   * failed run does not top the list. Repos are always listed. Default 3.
+   */
+  minRuns?: number | undefined;
+}
+
+export const DEFAULT_MIN_RUNS = 3;
+
+export function passRates(db: DatabaseSync, f: Filter = {}, options: PassRateOptions = {}): PassRates {
+  const min = options.minRuns ?? DEFAULT_MIN_RUNS;
+  const enough = (p: PassRate) => p.total >= min;
+  return { byRepo: rollup(db, f, []), byBranch: rollup(db, f, ["branch"]).filter(enough), byWorkflow: rollup(db, f, ["workflow"]).filter(enough) };
 }

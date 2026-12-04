@@ -4,7 +4,7 @@ import type { Store } from "../store/store.js";
 import type { Filter } from "./common.js";
 import { topFailures, type FailureGroup } from "./failures.js";
 import { flakyJobs, type FlakyJob } from "./flaky.js";
-import { passRates, type PassRates } from "./passrate.js";
+import { DEFAULT_MIN_RUNS, passRates, type PassRates } from "./passrate.js";
 import { queueWait, runnerLoad, type QueueWait, type RunnerLoadReport } from "./queue.js";
 import { slowJobs, slowSteps, type SlowJob, type SlowStep } from "./slowness.js";
 
@@ -19,6 +19,7 @@ export * from "./slowness.js";
 export interface ReportData {
   filter: Filter;
   limit: number;
+  minRuns: number;
   totals: { repos: number; runs: number; jobs: number; failedJobs: number };
   flaky: FlakyJob[];
   slowJobs: SlowJob[];
@@ -32,10 +33,12 @@ export interface ReportData {
 export interface ReportOptions extends Filter {
   /** Rows per section. Default 10. */
   limit?: number | undefined;
+  /** Fewest runs for a branch or workflow to get a pass rate row. Default 3. */
+  minRuns?: number | undefined;
 }
 
 export function buildReport(store: Store, options: ReportOptions = {}): ReportData {
-  const { limit = 10, ...filter } = options;
+  const { limit = 10, minRuns = DEFAULT_MIN_RUNS, ...filter } = options;
   const f: Filter = { repo: filter.repo, since: filter.since };
   const top = <T>(rows: T[]) => rows.slice(0, limit);
   const db = store.db;
@@ -50,10 +53,11 @@ export function buildReport(store: Store, options: ReportOptions = {}): ReportDa
   const runsW = where("repo", "created_at");
   const jobsW = where("repo", "COALESCE(started_at, created_at)");
   const failedW = where("repo", "COALESCE(started_at, created_at)");
-  const passRate = passRates(db, f);
+  const passRate = passRates(db, f, { minRuns });
   return {
     filter: f,
     limit,
+    minRuns,
     totals: {
       repos: f.repo ? 1 : count("SELECT count(*) AS n FROM repos", []),
       runs: count(`SELECT count(DISTINCT repo || ':' || run_id) AS n FROM runs${runsW.sql}`, runsW.params),

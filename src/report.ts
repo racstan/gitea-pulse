@@ -103,8 +103,9 @@ export function formatReport(r: ReportData): string {
       "one count per run, by its final attempt; cancelled runs are not in the rate",
     ),
   );
-  out.push(section("Pass rate by branch", r.passRate.byBranch.length ? table(rateCols("branch"), rateRows(r.passRate.byBranch, (p) => (r.filter.repo ? clip(p.branch ?? "", 48) : `${clip(p.branch ?? "", 36)} (${p.repo})`))) : null));
-  out.push(section("Pass rate by workflow", r.passRate.byWorkflow.length ? table(rateCols("workflow"), rateRows(r.passRate.byWorkflow, (p) => (r.filter.repo ? (p.workflow ?? "") : `${p.workflow} (${p.repo})`))) : null));
+  const minNote = `at least ${r.minRuns} runs`;
+  out.push(section("Pass rate by branch", r.passRate.byBranch.length ? table(rateCols("branch"), rateRows(r.passRate.byBranch, (p) => (r.filter.repo ? clip(p.branch ?? "", 48) : `${clip(p.branch ?? "", 36)} (${p.repo})`))) : null, minNote));
+  out.push(section("Pass rate by workflow", r.passRate.byWorkflow.length ? table(rateCols("workflow"), rateRows(r.passRate.byWorkflow, (p) => (r.filter.repo ? (p.workflow ?? "") : `${p.workflow} (${p.repo})`))) : null, minNote));
 
   const q = r.queue;
   out.push(
@@ -123,18 +124,18 @@ export function formatReport(r: ReportData): string {
       r.runners.perRunner.length
         ? [
             table(
-              [{ head: "runner" }, { head: "jobs", align: "r" }, { head: "busy", align: "r" }, { head: "days", align: "r" }, { head: "busiest day" }],
-              r.runners.perRunner.map((p) => [p.runner, String(p.jobs), formatSeconds(p.busySeconds), String(p.activeDays), p.busiestDay ? `${p.busiestDay} (${formatSeconds(p.busiestDaySeconds)})` : "-"]),
+              [{ head: "runner" }, { head: "jobs", align: "r" }, { head: "busy", align: "r" }, { head: "job time", align: "r" }, { head: "peak", align: "r" }, { head: "days", align: "r" }, { head: "busiest day" }],
+              r.runners.perRunner.map((p) => [p.runner, String(p.jobs), formatSeconds(p.busySeconds), formatSeconds(p.jobSeconds), String(p.peakConcurrent), String(p.activeDays), p.busiestDay ? `${p.busiestDay} (${formatSeconds(p.busiestDaySeconds)})` : "-"]),
             ),
             "",
             "  most recent days",
             table(
-              [{ head: "day" }, { head: "runner" }, { head: "jobs", align: "r" }, { head: "busy", align: "r" }],
-              r.runners.daily.map((d) => [d.day, d.runner, String(d.jobs), formatSeconds(d.busySeconds)]),
+              [{ head: "day" }, { head: "runner" }, { head: "jobs", align: "r" }, { head: "busy", align: "r" }, { head: "job time", align: "r" }, { head: "peak", align: "r" }],
+              r.runners.daily.map((d) => [d.day, d.runner, String(d.jobs), formatSeconds(d.busySeconds), formatSeconds(d.jobSeconds), String(d.peakConcurrent)]),
             ),
           ].join("\n")
         : null,
-      "busy = time jobs were running",
+      "busy = wall-clock time with a job running; job time = all job durations added up; peak = most jobs at once",
     ),
   );
 
