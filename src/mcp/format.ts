@@ -19,7 +19,7 @@ export function duration(seconds: number | null | undefined): string {
 /** "2026-11-30T10:00:00Z" -> "2026-11-30". */
 export const day = (iso: string | null | undefined): string => (iso ? iso.slice(0, 10) : "?");
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const plural = (n: number, word: string) => `${n} ${n === 1 ? word : word.endsWith("y") ? `${word.slice(0, -1)}ies` : `${word}s`}`;
 const pct = (x: number) => `${Math.round(x * 1000) / 10}%`;
 const trend = (p: number | null) => (p === null ? "" : `, trend ${p > 0 ? "+" : ""}${p}%`);
 const short = (sha: string | null) => (sha ? sha.slice(0, 7) : "?");
@@ -56,7 +56,7 @@ export function runFailureText(r: RunFailure): string {
     else if (first.elsewhere) lines.push("Verdict: new failure, not seen on any other job — likely your change.");
     else lines.push("Verdict: no log was stored for the failed job, so there is no failure cause to compare. Call sync_repo.");
   }
-  lines.push(`Jobs: ${r.jobs.map((j) => `${j.name} ${mark(j.conclusion)} ${duration(j.seconds)}`).join("; ") || "none stored"}`);
+  lines.push(`Jobs: ${r.jobs.map((j) => `${j.name} ${mark(j.conclusion)}${j.seconds === null ? "" : ` ${duration(j.seconds)}`}`).join("; ") || "none stored"}`);
   for (const f of failed.slice(0, 3)) {
     lines.push(`Failed job "${f.job}"${f.failedSteps.length ? `, step: ${f.failedSteps.join(", ")}` : ""}`);
     for (const s of f.sample) lines.push(`  > ${clip(s)}`);
@@ -80,7 +80,7 @@ export function flakinessText(h: FlakeHistory): string {
   if (h.flakes === 0) lines.push("It never failed and then passed on the same commit.");
   else {
     lines.push("Last flakes (failed, then passed on the same commit):");
-    lines.push(...h.recent.map((f) => `- ${day(f.failedAt)} commit ${short(f.sha)}: failed in run #${f.failedRun ?? "?"}, passed in run #${f.passedRun ?? "?"}`));
+    lines.push(...h.recent.map((f) => `- ${day(f.failedAt)} commit ${short(f.sha)}: ${f.failedRun !== null && f.failedRun === f.passedRun ? `failed in run #${f.failedRun}, passed on its re-run` : `failed in run #${f.failedRun ?? "?"}, passed in run #${f.passedRun ?? "?"}`}`));
     if (h.flakes > h.recent.length) lines.push(`… ${h.flakes - h.recent.length} more`);
   }
   return finish(lines);

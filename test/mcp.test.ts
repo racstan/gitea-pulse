@@ -81,7 +81,7 @@ describe("MCP tools on the recorded fixtures", () => {
   it("job_flakiness gives the verdict first, and suggests names for a mistyped job", async () => {
     const r = await call("job_flakiness", { repo: "demo/app", job: "Embedder" });
     expect(lines(r.text)[0]).toBe('Flaky: yes — 3 of 17 commits (17.6%) for "Embedder" in demo/app');
-    expect(r.text).toMatch(/- 2026-11-25 commit 94b5951: failed in run #213, passed in run #213/);
+    expect(r.text).toMatch(/- 2026-11-25 commit 94b5951: failed in run #213, passed on its re-run/);
     const typo = await call("job_flakiness", { repo: "demo/app", job: "Embeder" });
     expect(typo.isError).toBe(true);
     expect(typo.text).toMatch(/No job named "Embeder" in demo\/app\. Closest names: Embedder/);
