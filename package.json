@@ -1,0 +1,50 @@
+{
+  "name": "gitea-pulse",
+  "version": "0.0.0",
+  "description": "Insights into Gitea Actions CI: flaky jobs, slow steps, failure causes, pass rates and runner load, from the CLI, a local dashboard or an MCP server.",
+  "author": "Rachit Asthana",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/racstan/gitea-pulse.git"
+  },
+  "homepage": "https://github.com/racstan/gitea-pulse#readme",
+  "bugs": {
+    "url": "https://github.com/racstan/gitea-pulse/issues"
+  },
+  "type": "module",
+  "bin": {
+    "gitea-pulse": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "gitea",
+    "gitea-actions",
+    "ci",
+    "flaky-tests",
+    "mcp",
+    "analytics"
+  ],
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "funding": "https://buymeacoffee.com/rachitasthana",
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,5 @@
+# The last plan check-up stays on this computer
+checkup/
+
+# The plan's history, for undoing changes, stays on this computer
+history/

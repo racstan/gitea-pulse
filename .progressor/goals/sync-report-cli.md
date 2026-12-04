@@ -1,0 +1,89 @@
+# Sync + report CLI working against my Gitea
+
+## Tasks
+
+- [x] Scaffold the package ^t1
+  - summary: Copy progressor-mcp's layout: ESM TypeScript, Node >=22.5 (node:sqlite), vitest, bin gitea-pulse -> dist/cli.js, README in the same style.
+  - code: `package.json`
+  - code: `tsconfig.json`
+  - code: `tsconfig.build.json`
+  - code: `vitest.config.ts`
+  - code: `src/cli.ts`
+  - code: `README.md`
+  - code: `CLAUDE.md`
+  - code: `LICENSE.md`
+  - code: `src/index.ts`
+  - code: `test/cli.test.ts`
+  - code: `docs/architecture/overview.md`
+  - tests: 2 passed
+  - estimate: 45m
+  - time spent: 2m
+  - started: 2026-12-04T04:04:19.918Z
+  - finished: 2026-12-04T04:06:36.011Z
+  - added: 2026-12-04T04:03:40.741Z by AI
+  - updated: 2026-12-04T04:06:36.287Z by AI
+- [/] Git repo, remotes and CI workflow ^t2
+  - summary: git init on main, remotes on local Gitea (root/gitea-pulse) and GitHub (racstan/gitea-pulse), Gitea Actions workflow running typecheck, tests and build.
+  - code: `.gitea/workflows/test.yml`
+  - code: `.github/workflows/test.yml`
+  - code: `.gitignore`
+  - code: `.gitattributes`
+  - estimate: 30m
+  - timing since: 2026-12-04T04:06:36.012Z
+  - started: 2026-12-04T04:06:36.012Z
+  - added: 2026-12-04T04:03:40.741Z by AI
+  - updated: 2026-12-04T04:06:36.012Z by AI
+- [ ] Record API fixtures ^t3
+  - summary: Script that records real responses (runs, attempts, jobs, logs, runners, repos) from root/Bindery into test/fixtures, trimmed and with no token or private URLs beyond the repo, so tests run without a live Gitea.
+  - code: `scripts/record-fixtures.mjs`
+  - code: `test/fixtures/`
+  - estimate: 1h
+  - added: 2026-12-04T04:03:40.741Z by AI
+- [ ] Gitea API client ^t4
+  - summary: Typed fetch client: token header, page/limit pagination, Link/total-count handling, retry with backoff on 429/5xx and a request-rate cap.
+  - code: `src/gitea/client.ts`
+  - code: `test/client.test.ts`
+  - estimate: 1h 30m
+  - added: 2026-12-04T04:03:40.741Z by AI
+- [ ] SQLite store ^t5
+  - summary: node:sqlite schema with repos, runs (per attempt), jobs, steps, runners, failure signatures and sync state (last run id per repo); migrations by user_version.
+  - code: `src/store/schema.ts`
+  - code: `src/store/db.ts`
+  - code: `test/store.test.ts`
+  - estimate: 1h
+  - added: 2026-12-04T04:03:40.741Z by AI
+- [ ] Incremental sync command ^t6
+  - summary: `gitea-pulse sync [--repo o/r]`: list repos, page runs newest-first until the stored high-water mark, refresh unfinished runs, fetch attempts' jobs/steps, and logs only for failed jobs.
+  - code: `src/sync.ts`
+  - code: `src/cli.ts`
+  - code: `test/sync.test.ts`
+  - estimate: 2h
+  - added: 2026-12-04T04:03:40.741Z by AI
+- [ ] Failure signatures ^t7
+  - summary: Take the error lines before a failed step ends, strip paths, numbers, hashes and timestamps, hash into a signature and keep a sample line.
+  - code: `src/analysis/signature.ts`
+  - code: `test/signature.test.ts`
+  - estimate: 1h 30m
+  - added: 2026-12-04T04:03:40.741Z by AI
+- [ ] Report queries ^t8
+  - summary: Flake rate per job (same head_sha+job fail then pass), p50/p95 per job/step with weekly trend, top failure signatures, pass rate per repo/branch/workflow, queue wait and runner load.
+  - code: `src/analysis/flaky.ts`
+  - code: `src/analysis/slowness.ts`
+  - code: `src/analysis/passRate.ts`
+  - code: `src/analysis/queue.ts`
+  - code: `test/analysis.test.ts`
+  - estimate: 3h
+  - added: 2026-12-04T04:03:40.741Z by AI
+- [ ] Report CLI output ^t9
+  - summary: `gitea-pulse report [--repo] [--since] [--json]`: readable terminal tables per section, JSON for scripts.
+  - code: `src/report.ts`
+  - code: `src/format.ts`
+  - code: `test/report.test.ts`
+  - estimate: 1h 30m
+  - added: 2026-12-04T04:03:40.741Z by AI
+- [ ] Live run against my Gitea ^t10
+  - summary: Sync all repos from localhost:3030, check report numbers against the Gitea UI for root/Bindery, write README usage and architecture notes.
+  - code: `README.md`
+  - code: `docs/architecture/`
+  - estimate: 1h
+  - added: 2026-12-04T04:03:40.741Z by AI

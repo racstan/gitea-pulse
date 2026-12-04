@@ -1,0 +1,46 @@
+<h1 align="center">gitea-pulse</h1>
+
+1. **A CI job fails, and you hit re-run** without knowing whether it's your change or a flaky test.
+2. **Your pipeline gets slower** a few seconds at a time, and nobody notices until it takes twenty minutes.
+3. **The same error breaks builds** across repos and branches, and you fix it from scratch each time.
+4. **Jobs sit in the queue** and you can't tell if you need another runner.
+
+**gitea-pulse answers all of them for your own Gitea Actions.** It pulls your run, job and step history from the Gitea API into a small local SQLite file, and tells you which jobs are flaky, which steps are getting slower, what your failures have in common, and how busy your runners are.
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/gitea-pulse"><img src="https://img.shields.io/npm/v/gitea-pulse" alt="npm"></a>
+  <a href="https://github.com/racstan/gitea-pulse/actions/workflows/test.yml"><img src="https://github.com/racstan/gitea-pulse/actions/workflows/test.yml/badge.svg" alt="Test"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue" alt="License: PolyForm Noncommercial 1.0.0"></a>
+</p>
+
+<p align="center"><b>Free for personal use.</b> Using it in a business, or selling, hosting or building a product on it, needs a license from the author, which may come with a fee that we agree on together: <a href="https://github.com/racstan/gitea-pulse/issues/new?template=commercial_license.yml">ask for one</a>.</p>
+
+> **Status:** early work, not on npm yet. The `sync` and `report` commands are being built first.
+
+## Three ways to use it
+
+- **CLI:** `gitea-pulse sync` pulls history; `gitea-pulse report` prints flaky jobs, slowest jobs and steps with their trend, top failure causes, pass rate per repo, branch and workflow, queue wait and runner load.
+- **Local dashboard** (planned): `gitea-pulse serve` shows charts per repo, failure groups and runner usage in your browser.
+- **MCP server** (planned): lets an AI agent ask "why did run X fail?" or "is job Y flaky?" before it re-runs CI.
+
+## Getting started
+
+You need Node.js 22.13 or later (gitea-pulse uses Node's built-in SQLite, so there's nothing native to compile) and a Gitea access token that can read your repositories.
+
+```sh
+export GITEA_URL=http://localhost:3000
+export GITEA_TOKEN=...            # a token with read access to repositories
+npx gitea-pulse sync
+npx gitea-pulse report
+```
+
+## How it works
+
+- **Flaky jobs:** the same commit and job failed and then passed, on a re-run or a later attempt. Jobs are scored by how often that happens.
+- **Failure causes:** for failed jobs only, the error lines before the failure are cleaned of paths, numbers and timestamps into a signature, and failures are grouped by it.
+- **Slowness:** median and 95th-percentile time per job and step, over time. Queue wait is the time from a job being created to it starting.
+- **Sync is incremental:** it remembers how far it got per repository and stays well under the API's rate limits.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md). Free for personal and other noncommercial use; for anything else, [ask for a commercial license](https://github.com/racstan/gitea-pulse/issues/new?template=commercial_license.yml).
