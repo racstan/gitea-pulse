@@ -1,6 +1,6 @@
 # Dashboard
 
-`gitea-pulse serve` (in `src/cli.ts`) opens the SQLite file and starts `createDashboardServer` from `src/server/server.ts`: a `node:http` server with no dependencies, bound to `127.0.0.1:4848` by default (`--host`, `--port`). It only reads the database, so `sync` can run beside it; the page shows new data on reload.
+`gitea-pulse serve` (in `src/cli.ts`) opens the SQLite file and starts `createDashboardServer` from `src/server/server.ts`: a `node:http` server with no dependencies, bound to `127.0.0.1:41873` by default (`--host`, `--port`). It only reads the database, so `sync` can run beside it; the page shows new data on reload.
 
 ## Server
 

@@ -32,7 +32,7 @@ export GITEA_URL=http://localhost:3000
 export GITEA_TOKEN=...            # a token with read access to repositories
 npx gitea-pulse sync              # every repository the token can see; stores history in ./gitea-pulse.sqlite
 npx gitea-pulse report            # flaky jobs, slow steps, failure causes, pass rates, queue wait, runner load
-npx gitea-pulse serve             # the same as a local web page at http://127.0.0.1:4848/
+npx gitea-pulse serve             # the same as a local web page at http://127.0.0.1:41873/
 ```
 
 Useful options (see `gitea-pulse --help`):

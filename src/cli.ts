@@ -33,7 +33,7 @@ Options for report:
   --json            Print the report as JSON for scripts
 
 Options for serve:
-  --port <n>        Port to listen on (default 4848)
+  --port <n>        Port to listen on (default 41873)
   --host <addr>     Address to bind (default 127.0.0.1, only this computer)
 
   -h, --help        Show this help
@@ -133,7 +133,7 @@ export async function main(argv: string[], out: (text: string) => void = (t) => 
           out(`No data at ${dbPath}. Run "gitea-pulse sync" first.\n`);
           return 1;
         }
-        const port = values.port === undefined ? 4848 : Number(values.port);
+        const port = values.port === undefined ? 41873 : Number(values.port);
         if (!Number.isInteger(port) || port < 0 || port > 65535) {
           out(`--port must be a whole number from 0 to 65535, got "${values.port}".\n`);
           return 2;
