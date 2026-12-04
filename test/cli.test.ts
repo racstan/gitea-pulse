@@ -74,9 +74,9 @@ describe("sync and report end to end (fixtures, no network)", () => {
   it("report --json is the same data", async () => {
     const r = await run(["report", "--repo", "demo/app", "--db", db, "--json", "--limit", "2"]);
     const data = JSON.parse(r.text);
-    expect(Object.keys(data)).toEqual(expect.arrayContaining(["totals", "flaky", "slowJobs", "slowSteps", "failures", "passRate", "queue", "runners"]));
+    expect(Object.keys(data)).toEqual(expect.arrayContaining(["totals", "flaky", "slowJobs", "slowSteps", "failures", "failingSteps", "passRate", "redSpells", "lostTime", "queue", "runners"]));
     expect(data.flaky.length).toBeLessThanOrEqual(2);
-    expect(data.filter).toEqual({ repo: "demo/app" });
+    expect(data.filter).toEqual({ repo: "demo/app", asOf: expect.any(String) });
   });
 
   it("report --since filters and validates", async () => {
@@ -103,6 +103,6 @@ describe("formatting helpers", () => {
     expect(t.split("\n")).toEqual(["  NAME         N", "  a            5", "  long name  120"]);
   });
   it("formats durations", () => {
-    expect([42, 75, 3725].map(formatSeconds)).toEqual(["42s", "1m 15s", "1h 02m"]);
+    expect([42, 75, 119.6, 3725, 7170, 2 * 86400 + 23.6 * 3600].map(formatSeconds)).toEqual(["42s", "1m 15s", "2m 00s", "1h 02m", "2h 00m", "3d 00h"]);
   });
 });

@@ -121,7 +121,7 @@ export async function main(argv: string[], out: (text: string) => void = (t) => 
         const since = values.since === undefined ? undefined : parseSince(values.since, deps.now?.());
         const store = new Store(dbPath);
         try {
-          const report = buildReport(store, { repo: values.repo, since, limit });
+          const report = buildReport(store, { repo: values.repo, since, limit, asOf: deps.now?.().toISOString() });
           out(values.json ? `${JSON.stringify(report, null, 2)}\n` : `${formatReport(report)}\n`);
           return 0;
         } finally {

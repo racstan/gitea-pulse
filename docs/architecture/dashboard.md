@@ -19,9 +19,10 @@ Plain HTML, CSS and an ES module, no build step. Look and feel follow `DESIGN.md
 
 `app.js` fetches the four endpoints at once and draws:
 
-- overview tiles, a repo table (all-repos view; a name filters to that repo),
+- overview tiles (including runner time lost and whether the default branch is red now), a repo table (all-repos view; a name filters to that repo),
 - per repo: stacked bars of runs per week (passed, failed, cancelled or other) and a line of the median run time,
-- failure groups with their sample error lines,
+- default branch red spells, the steps that fail most (top cause on one line, full text on hover), failure groups with their sample error lines,
+- runner time lost: tiles, then per job a stacked meter of failed and re-run time against the job's whole time,
 - per runner: busy, job time, peak, and busy hours per day for the last 30 days with data,
 - flaky and slowest job tables.
 

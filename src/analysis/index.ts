@@ -2,10 +2,10 @@
 // server format or serve this same object.
 import type { Store } from "../store/store.js";
 import type { Filter } from "./common.js";
-import { topFailures, type FailureGroup } from "./failures.js";
+import { failingSteps, topFailures, type FailingStep, type FailureGroup } from "./failures.js";
 import { flakyJobs, type FlakyJob } from "./flaky.js";
-import { DEFAULT_MIN_RUNS, passRates, type PassRates } from "./passrate.js";
-import { queueWait, runnerLoad, type QueueWait, type RunnerLoadReport } from "./queue.js";
+import { DEFAULT_MIN_RUNS, passRates, redSpells, type BranchHealth, type PassRates } from "./passrate.js";
+import { lostTime, queueWait, runnerLoad, type LostTimeReport, type QueueWait, type RunnerLoadReport } from "./queue.js";
 import { slowJobs, slowSteps, type SlowJob, type SlowStep } from "./slowness.js";
 
 export * from "./common.js";
@@ -27,7 +27,11 @@ export interface ReportData {
   slowJobs: SlowJob[];
   slowSteps: SlowStep[];
   failures: FailureGroup[];
+  failingSteps: FailingStep[];
   passRate: PassRates;
+  /** Red spells on each repo's default branch, per workflow. */
+  redSpells: BranchHealth[];
+  lostTime: LostTimeReport;
   queue: QueueWait;
   runners: RunnerLoadReport;
 }
@@ -41,7 +45,7 @@ export interface ReportOptions extends Filter {
 
 export function buildReport(store: Store, options: ReportOptions = {}): ReportData {
   const { limit = 10, minRuns = DEFAULT_MIN_RUNS, ...filter } = options;
-  const f: Filter = { repo: filter.repo, since: filter.since };
+  const f: Filter = { repo: filter.repo, since: filter.since, asOf: filter.asOf ?? new Date().toISOString() };
   const top = <T>(rows: T[]) => rows.slice(0, limit);
   const db = store.db;
   const count = (sql: string, params: string[]) => (db.prepare(sql).get(...params) as { n: number }).n;
@@ -70,7 +74,13 @@ export function buildReport(store: Store, options: ReportOptions = {}): ReportDa
     slowJobs: top(slowJobs(db, f)),
     slowSteps: top(slowSteps(db, f)),
     failures: top(topFailures(db, f)),
+    failingSteps: top(failingSteps(db, f)),
     passRate: { byRepo: top(passRate.byRepo), byBranch: top(passRate.byBranch), byWorkflow: top(passRate.byWorkflow) },
+    redSpells: top(redSpells(db, f)),
+    lostTime: (() => {
+      const l = lostTime(db, f);
+      return { overall: l.overall, byRepo: top(l.byRepo), byJob: top(l.byJob) };
+    })(),
     queue: { overall: queueWait(db, f).overall, byRepo: top(queueWait(db, f).byRepo) },
     runners: (() => {
       const r = runnerLoad(db, f);

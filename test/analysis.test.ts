@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildReport, flakeHistory, flakyJobs, runFailure, intervalUnion, signatureOf, parseSince, passRates, percentile, queueWait, runnerLoad, slowJobs, slowSteps, topFailures, weekStart } from "../src/analysis/index.js";
+import { buildReport, failingSteps, flakeHistory, flakyJobs, lostTime, redSpells, runFailure, intervalUnion, signatureOf, parseSince, passRates, percentile, queueWait, runnerLoad, slowJobs, slowSteps, topFailures, weekStart, windowTrend } from "../src/analysis/index.js";
 import { GiteaClient } from "../src/gitea/client.js";
 import type { ApiJob, ApiRun } from "../src/gitea/types.js";
 import { Store } from "../src/store/store.js";
@@ -99,10 +99,42 @@ describe("slowness", () => {
     const [j] = slowJobs(s.db);
     expect(j).toMatchObject({ repo: "o/r", job: "build", n: 5, p50: 80, p95: 98 });
     expect(j!.trend.map((t) => t.p50)).toEqual([60, 70, 80, 90, 100]);
-    expect(j!.trendPct).toBe(66.7);
+    // One run a week is far too few for a trend.
+    expect(j!.trendPct).toBeNull();
+    expect(j!.window).toBeNull();
     const [st] = slowSteps(s.db);
     expect(st).toMatchObject({ job: "build", step: "Test", n: 5, p50: 80 });
     expect(slowJobs(s.db, { since: "2026-03-20T00:00:00Z" })[0]!.n).toBe(2);
+  });
+});
+
+describe("trend over two 14-day windows", () => {
+  const asOf = "2026-03-29T00:00:00Z";
+  const at = (daysAgo: number) => new Date(Date.parse(asOf) - daysAgo * 86_400_000).toISOString();
+  const samples = (days: number[], seconds: number) => days.map((d) => ({ at: at(d), seconds }));
+
+  it("compares the last 14 days' median with the 14 days before", () => {
+    const w = windowTrend([...samples([1, 2, 3, 4, 5], 120), ...samples([15, 16, 17, 18, 19], 100)], asOf);
+    expect(w).toEqual({ recentP50: 120, recentN: 5, priorP50: 100, priorN: 5, pct: 20 });
+  });
+
+  it("shows no trend with under 5 samples in either window, and ignores older or later samples", () => {
+    expect(windowTrend([...samples([1, 2, 3, 4], 120), ...samples([15, 16, 17, 18, 19], 100)], asOf)).toBeNull();
+    expect(windowTrend([...samples([1, 2, 3, 4, 5], 120), ...samples([15, 16, 17, 18, 30, 40], 100)], asOf)).toBeNull();
+    expect(windowTrend([...samples([1, 2, 3, 4, 5, -1, -2], 120), ...samples([15, 16, 17, 18, 19], 100)], asOf)!.recentN).toBe(5);
+  });
+
+  it("feeds slowJobs, as of the filter's asOf", () => {
+    const s = new Store();
+    [...samples([1, 2, 3, 4, 5], 90), ...samples([15, 16, 17, 18, 19], 60)].forEach((x, i) => {
+      const r = run({ id: 200 + i });
+      const end = new Date(Date.parse(x.at) + x.seconds * 1000).toISOString();
+      put(s, "o/r", r, [job(r, { started_at: x.at, completed_at: end })]);
+    });
+    const [j] = slowJobs(s.db, { asOf });
+    expect(j!.trendPct).toBe(50);
+    expect(j!.window).toMatchObject({ recentP50: 90, priorP50: 60 });
+    expect(slowJobs(s.db, { asOf: "2027-01-01T00:00:00Z" })[0]!.trendPct).toBeNull();
   });
 });
 
@@ -230,6 +262,88 @@ describe("buildReport on the recorded fixtures", () => {
     expect(report.passRate.byRepo[0]!.repo).toBe("demo/app");
     expect(report.queue.overall.n).toBeGreaterThan(0);
     expect(report.runners.perRunner.length).toBeGreaterThan(0);
+    // The fixtures' re-runs and failures, as recorded.
+    expect(report.failingSteps.length).toBeGreaterThan(0);
+    expect(report.failingSteps.every((x) => x.failures <= x.runs)).toBe(true);
+    expect(report.lostTime.overall.supersededSeconds).toBeGreaterThan(0);
+    expect(report.lostTime.overall.lostSeconds).toBe(report.lostTime.overall.failedSeconds + report.lostTime.overall.supersededSeconds);
+    expect(report.redSpells).toEqual([]); // the slice holds no runs on the default branch
+    expect(report.slowJobs.every((j) => j.trendPct === null)).toBe(true); // three days of data is no trend
+  });
+});
+
+describe("steps that fail most", () => {
+  it("counts only the first failed step of a job, with runs, rate and the top signature", () => {
+    const s = new Store();
+    const step = (name: string, number: number, conclusion: string) => ({ name, number, status: "completed", conclusion, started_at: "2026-03-02T10:00:10Z", completed_at: "2026-03-02T10:00:20Z" });
+    for (let i = 1; i <= 4; i++) {
+      const failed = i <= 3;
+      const r = run({ id: 300 + i, conclusion: failed ? "failure" : "success" });
+      const j = job(r, { conclusion: failed ? "failure" : "success", steps: [step("Install", 0, "success"), step("Test", 1, failed ? "failure" : "success"), step("Audit", 2, failed ? "failure" : "success")] });
+      put(s, "o/r", r, [j]);
+      if (failed) s.saveFailure(j.id, "o/r", "sig", i === 3 ? ["Error: timeout talking to db"] : ["1 test failed"]);
+    }
+    const steps = failingSteps(s.db);
+    expect(steps).toHaveLength(1); // Audit was marked failed only because Test failed first
+    expect(steps[0]).toMatchObject({ repo: "o/r", workflow: "ci.yml", job: "build", step: "Test", failures: 3, runs: 4, rate: 0.75 });
+    expect(steps[0]!.topSignature).toMatchObject({ count: 2, line: "1 test failed" });
+    expect(failingSteps(s.db, { repo: "o/other" })).toEqual([]);
+  });
+});
+
+describe("red spells on the default branch", () => {
+  const at = (h: number) => new Date(Date.UTC(2026, 2, 2, h)).toISOString();
+  function seq(s: Store, results: string[], branch = "main", start = 400) {
+    results.forEach((c, i) => {
+      const r = run({ id: start + i, conclusion: c, path: `ci.yml@refs/heads/${branch}`, created_at: at(i * 2), completed_at: at(i * 2 + 1) } as Partial<ApiRun> & { id: number });
+      put(s, "o/r", r, []);
+    });
+  }
+
+  it("measures each spell from the first failed run to the next passing run's end", () => {
+    const s = new Store();
+    // pass, fail, fail, cancelled, pass | pass, fail, pass | fail (still open)
+    seq(s, ["success", "failure", "failure", "cancelled", "success", "success", "failure", "success", "failure"]);
+    seq(s, ["failure", "failure"], "feature/x", 500); // other branches never count
+    const [h] = redSpells(s.db, { asOf: at(20) });
+    expect(h).toMatchObject({ repo: "o/r", workflow: "ci.yml", branch: "main", spells: 3 });
+    // Spell 1: failed run created at 2h, passing run (created 8h) completed at 9h: 7h. Spell 2: 12h to 15h: 3h.
+    expect(h!.longest).toMatchObject({ from: at(2), to: at(9), runs: 2, seconds: 7 * 3600, lastFailedAt: at(4) });
+    expect(h!.medianSeconds).toBe(5 * 3600);
+    expect(h!.longestSeconds).toBe(7 * 3600);
+    expect(h!.open).toMatchObject({ from: at(16), to: null, runs: 1, seconds: 4 * 3600 });
+    expect(h!.redSeconds).toBe((7 + 3 + 4) * 3600);
+  });
+
+  it("counts a re-run by its final attempt and lists nothing for a branch that never stayed red", () => {
+    const s = new Store();
+    const r1 = run({ id: 600, conclusion: "failure", created_at: at(0), completed_at: at(1) } as Partial<ApiRun> & { id: number });
+    const r2 = run({ id: 600, run_attempt: 2, conclusion: "success", created_at: at(0), completed_at: at(3) } as Partial<ApiRun> & { id: number });
+    put(s, "o/r", r1, []);
+    put(s, "o/r", r2, []);
+    expect(redSpells(s.db)).toEqual([]);
+  });
+});
+
+describe("runner time lost", () => {
+  it("adds failed jobs of the final attempt and every job of a superseded attempt, per repo and job", () => {
+    const s = new Store();
+    const span = (min: number) => ({ started_at: "2026-03-02T10:00:00Z", completed_at: new Date(Date.parse("2026-03-02T10:00:00Z") + min * 60_000).toISOString() });
+    // Run 700: attempt 1 failed (build 10m failed, lint 2m passed), attempt 2 passed (build 10m, lint 2m).
+    const a1 = run({ id: 700, head_sha: "A", conclusion: "failure" });
+    const a2 = run({ id: 700, run_attempt: 2, head_sha: "A" });
+    put(s, "o/r", a1, [job(a1, { conclusion: "failure", ...span(10) }), job(a1, { name: "lint", ...span(2) })]);
+    put(s, "o/r", a2, [job(a2, span(10)), job(a2, { name: "lint", ...span(2) })]);
+    // Run 701: one attempt, build failed after 5m.
+    const b = run({ id: 701, head_sha: "B", conclusion: "failure" });
+    put(s, "o/r", b, [job(b, { conclusion: "failure", ...span(5) })]);
+    const l = lostTime(s.db);
+    expect(l.overall).toEqual({ jobSeconds: 29 * 60, failedSeconds: 5 * 60, supersededSeconds: 12 * 60, lostSeconds: 17 * 60, share: 0.586 });
+    expect(l.byRepo[0]).toMatchObject({ repo: "o/r", lostSeconds: 17 * 60 });
+    expect(l.byJob.map((j) => [j.job, j.lostSeconds, j.flakes])).toEqual([
+      ["build", 15 * 60, 1],
+      ["lint", 2 * 60, 0],
+    ]);
   });
 });
 

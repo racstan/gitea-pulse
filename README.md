@@ -19,8 +19,8 @@
 
 ## Three ways to use it
 
-- **CLI:** `gitea-pulse sync` pulls history; `gitea-pulse report` prints flaky jobs, slowest jobs and steps with their trend, top failure causes, pass rate per repo, branch and workflow, queue wait and runner load.
-- **Local dashboard:** `gitea-pulse serve` shows charts per repo, failure groups and runner usage in your browser.
+- **CLI:** `gitea-pulse sync` pulls history; `gitea-pulse report` prints flaky jobs, slowest jobs and steps with their trend, top failure causes, the steps that fail most, pass rate per repo, branch and workflow, how long the default branch stayed red, runner time lost to failures and re-runs, queue wait and runner load.
+- **Local dashboard:** `gitea-pulse serve` shows charts per repo, failure groups, the steps that fail most, red spells, time lost and runner usage in your browser.
 - **MCP server:** `gitea-pulse mcp` lets an AI agent ask "why did run X fail?" or "is job Y flaky?" before it re-runs CI. See [Use it from Claude Code](#use-it-from-claude-code).
 
 ## Getting started
@@ -66,8 +66,9 @@ Tools:
 - `run_failure`: why a run failed (failed jobs and steps, error lines, seen elsewhere, flaky?). Takes a run number or a run URL.
 - `job_flakiness`: is a job flaky, with its last flakes.
 - `slowest`: slowest jobs and steps with p50, p95 and trend.
-- `failure_groups`: the most common failure causes.
-- `pass_rate`: pass rate per repo, weakest branches and workflows.
+- `failure_groups`: the steps that fail most and the most common failure causes.
+- `pass_rate`: pass rate per repo, whether the default branch is red and how long it stayed red, weakest branches and workflows.
+- `time_lost`: runner time spent on failed jobs and on attempts a re-run replaced.
 - `repos`: stored repositories, run counts and last sync.
 - `sync_repo`: pull the latest runs of one repo so answers are fresh.
 
@@ -77,7 +78,10 @@ Try asking: "Why did run 262 in demo/app fail? Should I re-run it?", "Is the Emb
 
 - **Flaky jobs:** the same commit and job failed and then passed, on a re-run or a later attempt. Jobs are scored by how often that happens.
 - **Failure causes:** for failed jobs only, the error lines before the failure are cleaned of paths, numbers and timestamps into a signature, and failures are grouped by it.
-- **Slowness:** median and 95th-percentile time per job and step, over time. Queue wait is the time from a job being created to it starting.
+- **Slowness:** median and 95th-percentile time per job and step, over time. The trend compares the median of the last 14 days with the 14 days before, and is shown only when each has at least 5 runs. Queue wait is the time from a job being created to it starting.
+- **Steps that fail most:** the first step to fail in each failed job, counted against how often the step ran.
+- **Red spells:** on each repo's default branch, from the first failed run to the end of the next passing one; count, median, longest, and whether it is red now.
+- **Time lost:** runner time on failed jobs plus every job of an attempt that a re-run replaced.
 - **Runner usage:** busy time is wall-clock time with at least one job running, so jobs running side by side count once; job time adds them all up.
 - **Sync is incremental:** it remembers how far it got per repository and stays well under the API's rate limits.
 

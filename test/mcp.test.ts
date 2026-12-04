@@ -2,7 +2,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { GiteaClient } from "../src/gitea/client.js";
-import { duration } from "../src/mcp/format.js";
+import { duration, passRateText } from "../src/mcp/format.js";
 import { createMcpServer, parseRunRef, type McpOptions } from "../src/mcp/server.js";
 import { MAX_LINES } from "../src/mcp/format.js";
 import { Store } from "../src/store/store.js";
@@ -35,9 +35,9 @@ describe("MCP tools on the recorded fixtures", () => {
 
   const lines = (t: string) => t.split("\n");
 
-  it("lists the seven tools with descriptions", async () => {
+  it("lists the eight tools with descriptions", async () => {
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["failure_groups", "job_flakiness", "pass_rate", "repos", "run_failure", "slowest", "sync_repo"]);
+    expect(tools.map((t) => t.name).sort()).toEqual(["failure_groups", "job_flakiness", "pass_rate", "repos", "run_failure", "slowest", "sync_repo", "time_lost"]);
     for (const t of tools) expect(t.description!.length).toBeGreaterThan(30);
   });
 
@@ -103,6 +103,9 @@ describe("MCP tools on the recorded fixtures", () => {
     expect(r.text).toMatch(/\n1\. 1× in 1 repo \(demo\/app\)/);
     expect(r.text).toMatch(/… 4 more/);
     expect(r.text).toContain("ECONNREFUSED");
+    // The steps that fail most come right after the heading.
+    expect(lines(r.text)[1]).toBe("Steps that fail most (first failed step of its job):");
+    expect(lines(r.text)[2]).toBe("- Memory and search on MySQL / Tests (MySQL full-text and memory) (demo/app): 5 of 23 runs (21.7%); last 2026-11-25");
     const scoped = await call("failure_groups", { repo: "demo/app", since: "2031-01-01" });
     expect(scoped.text).toMatch(/No failed jobs with a stored log in demo\/app since 2031-01-01\. Call sync_repo/);
   });
@@ -114,8 +117,28 @@ describe("MCP tools on the recorded fixtures", () => {
     expect((await call("pass_rate", { since: "2031-01-01" })).text).toMatch(/No completed runs since 2031-01-01\. Call sync_repo/);
   });
 
+  it("pass_rate says how long the default branch stayed red", () => {
+    const p = { byRepo: [{ repo: "o/r", total: 4, success: 2, failure: 2, cancelled: 0, passRate: 0.5 }], byBranch: [], byWorkflow: [] };
+    const red = [
+      { repo: "o/r", workflow: "ci.yml", branch: "main", spells: 3, medianSeconds: 5400, longestSeconds: 3 * 86400, longest: null, redSeconds: 0, open: { from: "2026-03-01T00:00:00Z", to: null, seconds: 7200, runs: 2, lastFailedAt: "2026-03-01T01:00:00Z" } },
+      { repo: "o/r", workflow: "lint.yml", branch: "main", spells: 1, medianSeconds: 60, longestSeconds: 60, longest: null, redSeconds: 60, open: null },
+    ];
+    expect(passRateText(p, " in o/r", 5, red).split("\n").slice(1, 4)).toEqual([
+      "Default branch (red now first):",
+      "- ci.yml on main: RED for 2h00m (since 2026-03-01, 2 failed runs, last 2026-03-01); 3 red spells, median 1h30m, longest 3d00h",
+      "- lint.yml on main: green; 1 red spell, median 1m00s, longest 1m00s",
+    ]);
+  });
+
+  it("time_lost splits failed and re-run time per job", async () => {
+    const r = await call("time_lost", { repo: "demo/app" });
+    expect(lines(r.text)[0]).toMatch(/^Runner time lost in demo\/app: \S+ of \S+ \(\d+(\.\d)?%\) — \S+ on failed jobs, \S+ on attempts a re-run replaced$/);
+    expect(r.text).toMatch(/\nJobs \(most lost first\):\n- Tests, style and build: \S+, failed \S+, re-runs \S+, flaky on \d+ commits/);
+    expect((await call("time_lost", { since: "2031-01-01" })).text).toMatch(/No finished jobs since 2031-01-01\. Call sync_repo/);
+  });
+
   it("rejects an unreadable since with advice, not a stack trace", async () => {
-    for (const tool of ["slowest", "failure_groups", "pass_rate"]) {
+    for (const tool of ["slowest", "failure_groups", "pass_rate", "time_lost"]) {
       const r = await call(tool, { repo: "demo/app", since: "soon" });
       expect(r.isError, tool).toBe(true);
       expect(r.text).toBe('Cannot read since "soon". Use 30d, 12h, 2w, 3m or a date like 2026-01-31.');
@@ -130,6 +153,7 @@ describe("MCP tools on the recorded fixtures", () => {
       await call("slowest", { repo: "demo/app", limit: 25 }),
       await call("failure_groups", { limit: 25 }),
       await call("pass_rate"),
+      await call("time_lost", { limit: 25 }),
     ];
     for (const a of answers) expect(lines(a.text).length).toBeLessThanOrEqual(MAX_LINES);
     expect(lines(answers[3]!.text)).toHaveLength(MAX_LINES);
@@ -207,6 +231,6 @@ describe("helpers", () => {
     expect(() => parseRunRef("abc")).toThrow(/run number/);
   });
   it("duration humanises seconds", () => {
-    expect([duration(45), duration(252), duration(3900), duration(null)]).toEqual(["45s", "4m12s", "1h05m", "?"]);
+    expect([duration(45), duration(252), duration(3900), duration(3 * 86400 + 7300), duration(null)]).toEqual(["45s", "4m12s", "1h05m", "3d02h", "?"]);
   });
 });

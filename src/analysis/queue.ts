@@ -1,6 +1,8 @@
-// Queue wait (job created -> started) and runner load (jobs and busy time per runner and day).
+// Queue wait (job created -> started), runner load (jobs and busy time per runner and day) and
+// runner time lost to failed jobs and re-runs.
 import type { DatabaseSync } from "../store/sqlite.js";
 import { clause, round, secondsBetween, summarize, type Filter, type Summary } from "./common.js";
+import { flakyJobs } from "./flaky.js";
 
 export interface QueueWait {
   overall: Summary;
@@ -121,5 +123,73 @@ export function runnerLoad(db: DatabaseSync, f: Filter = {}): RunnerLoadReport {
   return {
     perRunner: [...perRunner.values()].map((p) => ({ ...p, busySeconds: round(p.busySeconds, 0) })).sort((a, b) => b.busySeconds - a.busySeconds),
     daily: [...days.values()].sort((a, b) => b.day.localeCompare(a.day) || a.runner.localeCompare(b.runner)),
+  };
+}
+
+export interface LostTime {
+  /** All job time in range. */
+  jobSeconds: number;
+  /** Failed jobs of each run's final attempt. */
+  failedSeconds: number;
+  /** Every job of an attempt that a later attempt of the same run replaced (a re-run). */
+  supersededSeconds: number;
+  /** failedSeconds + supersededSeconds. */
+  lostSeconds: number;
+  /** lostSeconds / jobSeconds, 0..1; null with no job time. */
+  share: number | null;
+}
+
+export interface LostTimeReport {
+  overall: LostTime;
+  /** Most time lost first. */
+  byRepo: Array<LostTime & { repo: string }>;
+  /** Jobs that lost time, most first; flakes is how often the job failed, then passed on one commit. */
+  byJob: Array<LostTime & { repo: string; workflow: string; job: string; flakes: number }>;
+}
+
+/**
+ * Runner time lost to failures and re-runs. A job counts as lost when it failed in the final attempt
+ * of its run, or when it belongs to an earlier attempt (its work was done again). The two never
+ * overlap, so they add up.
+ */
+export function lostTime(db: DatabaseSync, f: Filter = {}): LostTimeReport {
+  const flakes = new Map(flakyJobs(db, f).map((j) => [JSON.stringify([j.repo, j.workflow, j.job]), j.flakes]));
+  const c = clause(f, "j.repo", "j.started_at");
+  const rows = db
+    .prepare(
+      `SELECT j.repo, COALESCE(j.workflow, '') AS workflow, j.name, j.conclusion, j.started_at, j.completed_at,
+              j.attempt < (SELECT max(attempt) FROM runs x WHERE x.repo = j.repo AND x.run_id = j.run_id) AS superseded
+       FROM jobs j WHERE j.started_at IS NOT NULL${c.sql}`,
+    )
+    .all(...c.params) as Array<{ repo: string; workflow: string; name: string; conclusion: string | null; started_at: string; completed_at: string | null; superseded: number | null }>;
+  const blank = (): LostTime => ({ jobSeconds: 0, failedSeconds: 0, supersededSeconds: 0, lostSeconds: 0, share: null });
+  const overall = blank();
+  const repos = new Map<string, LostTime & { repo: string }>();
+  const jobs = new Map<string, LostTime & { repo: string; workflow: string; job: string; flakes: number }>();
+  for (const r of rows) {
+    const secs = secondsBetween(r.started_at, r.completed_at);
+    if (secs === null) continue;
+    const repo = repos.get(r.repo) ?? repos.set(r.repo, { repo: r.repo, ...blank() }).get(r.repo)!;
+    const key = JSON.stringify([r.repo, r.workflow, r.name]);
+    const job = jobs.get(key) ?? jobs.set(key, { repo: r.repo, workflow: r.workflow, job: r.name, flakes: flakes.get(key) ?? 0, ...blank() }).get(key)!;
+    for (const t of [overall, repo, job]) {
+      t.jobSeconds += secs;
+      if (r.superseded) t.supersededSeconds += secs;
+      else if (r.conclusion === "failure") t.failedSeconds += secs;
+    }
+  }
+  const done = <T extends LostTime>(t: T): T => {
+    t.jobSeconds = round(t.jobSeconds, 0);
+    t.failedSeconds = round(t.failedSeconds, 0);
+    t.supersededSeconds = round(t.supersededSeconds, 0);
+    t.lostSeconds = t.failedSeconds + t.supersededSeconds;
+    t.share = t.jobSeconds > 0 ? round(t.lostSeconds / t.jobSeconds, 3) : null;
+    return t;
+  };
+  const byLost = (a: LostTime, b: LostTime) => b.lostSeconds - a.lostSeconds;
+  return {
+    overall: done(overall),
+    byRepo: [...repos.values()].map(done).sort(byLost),
+    byJob: [...jobs.values()].map(done).filter((j) => j.lostSeconds > 0).sort(byLost),
   };
 }

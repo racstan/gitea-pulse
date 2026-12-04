@@ -19,10 +19,16 @@ export function table(columns: Column[], rows: string[][], indent = "  "): strin
   return [line(columns.map((c) => c.head.toUpperCase())), ...rows.map(line)].join("\n");
 }
 
-export function formatSeconds(s: number): string {
+export function formatSeconds(seconds: number): string {
+  const s = Math.round(seconds);
   if (s < 60) return `${Math.round(s)}s`;
-  if (s < 3600) return `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, "0")}s`;
-  return `${Math.floor(s / 3600)}h ${String(Math.round((s % 3600) / 60)).padStart(2, "0")}m`;
+  if (s < 3600) return `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`;
+  if (s >= 2 * 86400) {
+    const hours = Math.round(s / 3600);
+    return `${Math.floor(hours / 24)}d ${String(hours % 24).padStart(2, "0")}h`;
+  }
+  const minutes = Math.round(s / 60);
+  return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
 }
 
 const pct = (x: number | null, digits = 0) => (x === null ? "-" : `${(x * 100).toFixed(digits)}%`);
@@ -62,7 +68,7 @@ export function formatReport(r: ReportData): string {
             r.slowJobs.map((j) => [clip(j.job), j.repo, String(j.n), formatSeconds(j.p50), formatSeconds(j.p95), trend(j.trendPct)]),
           )
         : null,
-      "successful runs; trend is last week's median vs the first week's",
+      "successful runs; trend is the last 14 days' median vs the 14 days before, with 5+ runs in each",
     ),
   );
 
@@ -93,6 +99,19 @@ export function formatReport(r: ReportData): string {
     ),
   );
 
+  out.push(
+    section(
+      "Steps that fail most",
+      r.failingSteps.length
+        ? table(
+            [{ head: "step" }, { head: "job" }, ...(r.filter.repo ? [] : [{ head: "repo" }]), { head: "fails", align: "r" }, { head: "runs", align: "r" }, { head: "rate", align: "r" }, { head: "top cause" }],
+            r.failingSteps.map((s) => [clip(s.step, 36), clip(s.job, 28), ...(r.filter.repo ? [] : [s.repo]), String(s.failures), String(s.runs), pct(s.rate), s.topSignature ? clip(s.topSignature.line ?? s.topSignature.signature, 60) : "-"]),
+          )
+        : null,
+      "the first step to fail in its job",
+    ),
+  );
+
   const rateRows = (rows: ReportData["passRate"]["byRepo"], label: (x: ReportData["passRate"]["byRepo"][number]) => string) =>
     rows.map((p) => [label(p), String(p.total), String(p.success), String(p.failure), String(p.cancelled), pct(p.passRate)]);
   const rateCols = (head: string): Column[] => [{ head }, { head: "runs", align: "r" }, { head: "pass", align: "r" }, { head: "fail", align: "r" }, { head: "cancel", align: "r" }, { head: "rate", align: "r" }];
@@ -106,6 +125,52 @@ export function formatReport(r: ReportData): string {
   const minNote = `at least ${r.minRuns} runs`;
   out.push(section("Pass rate by branch", r.passRate.byBranch.length ? table(rateCols("branch"), rateRows(r.passRate.byBranch, (p) => (r.filter.repo ? clip(p.branch ?? "", 48) : `${clip(p.branch ?? "", 36)} (${p.repo})`))) : null, minNote));
   out.push(section("Pass rate by workflow", r.passRate.byWorkflow.length ? table(rateCols("workflow"), rateRows(r.passRate.byWorkflow, (p) => (r.filter.repo ? (p.workflow ?? "") : `${p.workflow} (${p.repo})`))) : null, minNote));
+
+  out.push(
+    section(
+      "Default branch red spells",
+      r.redSpells.length
+        ? table(
+            [{ head: "workflow" }, { head: "branch" }, { head: "spells", align: "r" }, { head: "median", align: "r" }, { head: "longest", align: "r" }, { head: "red now" }],
+            r.redSpells.map((b) => [
+              r.filter.repo ? b.workflow : `${b.workflow} (${b.repo})`,
+              b.branch,
+              String(b.spells),
+              b.medianSeconds === null ? "-" : formatSeconds(b.medianSeconds),
+              b.longestSeconds === null ? "-" : formatSeconds(b.longestSeconds),
+              b.open ? `yes, ${formatSeconds(b.open.seconds)} since ${day(b.open.from)}, last failed ${day(b.open.lastFailedAt)}` : "no",
+            ]),
+          )
+        : null,
+      "from the first failed run to the next passing run's end; median and longest of the spells that ended",
+    ),
+  );
+
+  const lost = r.lostTime;
+  out.push(
+    section(
+      "Runner time lost",
+      lost.overall.lostSeconds > 0
+        ? [
+            `  ${formatSeconds(lost.overall.lostSeconds)} of ${formatSeconds(lost.overall.jobSeconds)} job time (${pct(lost.overall.share)}): ${formatSeconds(lost.overall.failedSeconds)} on failed jobs, ${formatSeconds(lost.overall.supersededSeconds)} on attempts a re-run replaced`,
+            lost.byRepo.length > 1
+              ? table(
+                  [{ head: "repo" }, { head: "lost", align: "r" }, { head: "share", align: "r" }, { head: "failed", align: "r" }, { head: "re-run", align: "r" }],
+                  lost.byRepo.filter((x) => x.lostSeconds > 0).map((x) => [x.repo, formatSeconds(x.lostSeconds), pct(x.share), formatSeconds(x.failedSeconds), formatSeconds(x.supersededSeconds)]),
+                )
+              : "",
+            "",
+            table(
+              [{ head: "job" }, ...(r.filter.repo ? [] : [{ head: "repo" }]), { head: "lost", align: "r" }, { head: "failed", align: "r" }, { head: "re-run", align: "r" }, { head: "flakes", align: "r" }],
+              lost.byJob.map((j) => [clip(j.job), ...(r.filter.repo ? [] : [j.repo]), formatSeconds(j.lostSeconds), formatSeconds(j.failedSeconds), formatSeconds(j.supersededSeconds), String(j.flakes)]),
+            ),
+          ]
+            .filter((x, i) => x !== "" || i === 2)
+            .join("\n")
+        : null,
+      "failed jobs of the final attempt, plus every job of an attempt that a re-run replaced",
+    ),
+  );
 
   const q = r.queue;
   out.push(

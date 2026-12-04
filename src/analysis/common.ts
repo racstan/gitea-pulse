@@ -7,6 +7,8 @@ export interface Filter {
   repo?: string | undefined;
   /** Only things that started on or after this ISO timestamp. */
   since?: string | undefined;
+  /** Reference time (ISO) for "the last 14 days" in trends and for spells still open. Default: now. */
+  asOf?: string | undefined;
 }
 
 export interface Summary {
@@ -84,12 +86,42 @@ export function weeklyTrend(samples: Array<{ at: string; seconds: number }>): Tr
     .map(([week, v]) => ({ week, p50: round(percentile(v, 50)), n: v.length }));
 }
 
-/** Change of the last week's median against the first's, in percent; null with under two weeks. */
-export function trendPercent(trend: TrendPoint[]): number | null {
-  if (trend.length < 2) return null;
-  const first = trend[0]!.p50;
-  const last = trend[trend.length - 1]!.p50;
-  return first > 0 ? round(((last - first) / first) * 100) : null;
+/** Days in each trend window: the last TREND_DAYS against the TREND_DAYS before them. */
+export const TREND_DAYS = 14;
+/** Fewest samples each window needs before a trend is shown. */
+export const TREND_MIN_SAMPLES = 5;
+
+export interface WindowTrend {
+  /** Median of the last TREND_DAYS days. */
+  recentP50: number;
+  recentN: number;
+  /** Median of the TREND_DAYS days before that. */
+  priorP50: number;
+  priorN: number;
+  /** Change of the recent median against the prior one, in percent. */
+  pct: number;
+}
+
+/**
+ * The median of the last 14 days against the 14 days before, as of `asOf`. Null unless both windows
+ * hold at least TREND_MIN_SAMPLES samples, so a handful of runs never makes a trend.
+ */
+export function windowTrend(samples: Array<{ at: string; seconds: number }>, asOf: string | Date = new Date()): WindowTrend | null {
+  const end = typeof asOf === "string" ? Date.parse(asOf) : asOf.getTime();
+  const span = TREND_DAYS * 86_400_000;
+  const recent: number[] = [];
+  const prior: number[] = [];
+  for (const s of samples) {
+    const t = Date.parse(s.at);
+    if (t > end) continue;
+    if (t > end - span) recent.push(s.seconds);
+    else if (t > end - 2 * span) prior.push(s.seconds);
+  }
+  if (recent.length < TREND_MIN_SAMPLES || prior.length < TREND_MIN_SAMPLES) return null;
+  const recentP50 = percentile(recent, 50);
+  const priorP50 = percentile(prior, 50);
+  if (priorP50 <= 0) return null;
+  return { recentP50: round(recentP50), recentN: recent.length, priorP50: round(priorP50), priorN: prior.length, pct: round(((recentP50 - priorP50) / priorP50) * 100) };
 }
 
 export function parseSince(text: string, now: Date = new Date()): string {

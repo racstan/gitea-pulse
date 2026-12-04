@@ -23,11 +23,17 @@ function h(tag, attrs = {}, ...children) {
 
 // ---------- formatting ----------
 
-function seconds(s) {
-  if (s === null || s === undefined) return "-";
+function seconds(raw) {
+  if (raw === null || raw === undefined) return "-";
+  const s = Math.round(raw);
   if (s < 60) return `${Math.round(s)}s`;
-  if (s < 3600) return `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, "0")}s`;
-  return `${Math.floor(s / 3600)}h ${String(Math.round((s % 3600) / 60)).padStart(2, "0")}m`;
+  if (s < 3600) return `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`;
+  if (s >= 2 * 86400) {
+    const hours = Math.round(s / 3600);
+    return `${Math.floor(hours / 24)}d ${String(hours % 24).padStart(2, "0")}h`;
+  }
+  const minutes = Math.round(s / 60);
+  return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
 }
 /** Axis labels for durations: 30s, 5m, 1.5h. */
 const axisDuration = (s) => (s < 60 ? `${Math.round(s)}s` : s < 3600 ? `${Math.round((s / 60) * 10) / 10}m` : `${Math.round((s / 3600) * 10) / 10}h`);
@@ -290,6 +296,8 @@ function overview(report, repos) {
   const rate = rated[1] ? rated[0] / rated[1] : null;
   const q = report.queue.overall;
   const flakyText = report.flaky.length >= report.limit ? `${report.flaky.length}+` : String(report.flaky.length);
+  const lost = report.lostTime.overall;
+  const redNow = report.redSpells.filter((b) => b.open);
   return h(
     "section",
     { "aria-label": "Overview" },
@@ -302,6 +310,22 @@ function overview(report, repos) {
       tile("Flaky jobs", flakyText, "failed, then passed on the same commit"),
       tile("Queue wait", q.n ? seconds(q.p50) : "-", q.n ? `median; 95% within ${seconds(q.p95)}` : "no jobs started"),
       tile("Runners", String(report.runners.perRunner.length), "that ran jobs in this range"),
+      tile("Runner time lost", lost.jobSeconds ? seconds(lost.lostSeconds) : "-", lost.jobSeconds ? `${pct(lost.share)} of job time, to failures and re-runs` : "no finished jobs"),
+      tile(
+        "Default branch",
+        report.redSpells.length === 0
+          ? h("span", { class: "status none", text: "never red" })
+          : redNow.length === 1
+            ? h("span", { class: "status bad", text: `red for ${seconds(redNow[0].open.seconds)}` })
+            : redNow.length
+              ? h("span", { class: "status bad", text: `${redNow.length} red now` })
+              : h("span", { class: "status good", text: "green" }),
+        redNow.length > 1
+          ? `longest: ${redNow[0].workflow}${state.repo ? "" : ` in ${redNow[0].repo}`}, since ${day(redNow[0].open.from)}`
+          : redNow.length
+            ? `since ${day(redNow[0].open.from)}`
+            : `${report.redSpells.reduce((n, b) => n + b.spells, 0)} red spells in this range`,
+      ),
     ),
   );
 }
@@ -412,6 +436,88 @@ function failureGroups(report) {
   return h("section", {}, sectionHead("Failure groups", "failed jobs grouped by the error lines in their logs, most common first"), h("div", { class: "card" }, body));
 }
 
+function failingStepsSection(report) {
+  const many = !state.repo;
+  const body = report.failingSteps.length
+    ? dataTable(
+        ["Step", "Job", ...(many ? ["Repository"] : []), "Failures", "Runs", "Rate", "Last failed", "Top cause"],
+        report.failingSteps.map((s) => [
+          s.step,
+          s.job,
+          ...(many ? [s.repo] : []),
+          num(s.failures),
+          num(s.runs),
+          pct(s.rate),
+          h("span", { class: "nowrap", text: day(s.lastFailedAt) }),
+          s.topSignature ? h("code", { class: "cause", title: s.topSignature.line ?? "", text: s.topSignature.line ?? s.topSignature.signature }) : h("span", { class: "muted", text: "no log" }),
+        ]),
+        many ? [3, 4, 5] : [2, 3, 4],
+      )
+    : h("p", { class: "muted", text: "No step failed in this range." });
+  return h("section", {}, sectionHead("Steps that fail most", "the first step to fail in its job; later steps Gitea marks failed are not counted"), h("div", { class: "card" }, body));
+}
+
+function redSpellsSection(report) {
+  const many = !state.repo;
+  const body = report.redSpells.length
+    ? dataTable(
+        ["Workflow", ...(many ? ["Repository"] : []), "Branch", "Now", "Red spells", "Median", "Longest", "Time red"],
+        report.redSpells.map((b) => [
+          b.workflow,
+          ...(many ? [b.repo] : []),
+          b.branch,
+          b.open
+            ? h("span", {}, h("span", { class: "status bad", text: `red ${seconds(b.open.seconds)}` }), h("span", { class: "muted", text: ` last failed ${day(b.open.lastFailedAt)}` }))
+            : h("span", { class: "status good", text: "green" }),
+          num(b.spells),
+          seconds(b.medianSeconds),
+          b.longest ? h("span", { class: "nowrap" }, seconds(b.longestSeconds), h("span", { class: "muted", text: ` from ${day(b.longest.from)}` })) : "-",
+          seconds(b.redSeconds),
+        ]),
+        many ? [4, 5, 6, 7] : [3, 4, 5, 6],
+      )
+    : h("p", { class: "muted", text: "The default branch never failed in this range." });
+  return h("section", {}, sectionHead("Default branch", "red spell: from the first failed run to the end of the next passing one; median and longest of the spells that ended"), h("div", { class: "card" }, body));
+}
+
+function lostTimeSection(report) {
+  const l = report.lostTime;
+  if (!l.overall.jobSeconds) return null;
+  const fail = css("--mark-fail");
+  const other = css("--mark-other");
+  const many = !state.repo;
+  /** A stacked meter of failed and re-run time against all job time. */
+  const meter = (t) =>
+    h(
+      "span",
+      { class: "meter", role: "img", "aria-label": `${pct(t.share)} lost` },
+      h("i", { style: `width:${(t.failedSeconds / t.jobSeconds) * 100}%;background:${fail}` }),
+      h("i", { style: `width:${(t.supersededSeconds / t.jobSeconds) * 100}%;background:${other}` }),
+    );
+  const rows = l.byJob.map((j) => [j.job, ...(many ? [j.repo] : []), seconds(j.lostSeconds), h("span", { class: "meter-cell" }, meter(j), pct(j.share)), seconds(j.failedSeconds), seconds(j.supersededSeconds), j.flakes ? num(j.flakes) : "-"]);
+  return h(
+    "section",
+    {},
+    sectionHead("Runner time lost", "failed jobs of each run's final attempt, plus every job of an attempt that a re-run replaced"),
+    h(
+      "div",
+      { class: "card" },
+      h(
+        "div",
+        { class: "tiles" },
+        tile("Lost", seconds(l.overall.lostSeconds), `${pct(l.overall.share)} of ${seconds(l.overall.jobSeconds)} job time`),
+        tile("Failed jobs", seconds(l.overall.failedSeconds), "final attempt"),
+        tile("Replaced by a re-run", seconds(l.overall.supersededSeconds), "every job of an earlier attempt"),
+      ),
+      legend([
+        ["Failed", fail],
+        ["Replaced by a re-run", other],
+      ]),
+      rows.length ? dataTable(["Job", ...(many ? ["Repository"] : []), "Lost", "Share of its time", "Failed", "Re-run", "Flaky commits"], rows, many ? [2, 4, 5, 6] : [1, 3, 4, 5]) : h("p", { class: "muted", text: "No job time lost in this range." }),
+    ),
+  );
+}
+
 function runnerUsage(runners) {
   if (runners.perRunner.length === 0) return h("section", {}, sectionHead("Runner usage"), h("div", { class: "card" }, h("p", { class: "muted", text: "No jobs with a runner in this range." })));
   const color = css("--mark-seq");
@@ -475,7 +581,7 @@ function flakyAndSlow(report) {
     : h("p", { class: "muted", text: "No successful jobs in this range." });
   return [
     h("section", {}, sectionHead("Flaky jobs", "failed, then passed on the same commit"), h("div", { class: "card" }, flaky)),
-    h("section", {}, sectionHead("Slowest jobs", "successful runs; trend is the last week's median against the first week's"), h("div", { class: "card" }, slow)),
+    h("section", {}, sectionHead("Slowest jobs", "successful runs; trend is the last 14 days' median against the 14 days before, shown with 5 or more runs in each"), h("div", { class: "card" }, slow)),
   ];
 }
 
@@ -484,7 +590,7 @@ function flakyAndSlow(report) {
 function skeleton() {
   content.setAttribute("aria-busy", "true");
   content.replaceChildren(
-    h("div", { class: "tiles" }, Array.from({ length: 6 }, () => h("div", { class: "skeleton", style: "height:92px" }))),
+    h("div", { class: "tiles" }, Array.from({ length: 8 }, () => h("div", { class: "skeleton", style: "height:92px" }))),
     h("section", {}, h("div", { class: "grid" }, Array.from({ length: 2 }, () => h("div", { class: "skeleton", style: "height:420px" })))),
     h("span", { class: "muted", text: "Loading…" }),
   );
@@ -528,7 +634,10 @@ async function load() {
       children.push(overview(report, summary.repos));
       if (!state.repo && summary.repos.length > 1) children.push(reposTable(summary.repos));
       children.push(repoCharts(history, summary.repos));
+      children.push(redSpellsSection(report));
+      children.push(failingStepsSection(report));
       children.push(failureGroups(report));
+      children.push(lostTimeSection(report));
       children.push(runnerUsage(runners));
       children.push(...flakyAndSlow(report));
     }

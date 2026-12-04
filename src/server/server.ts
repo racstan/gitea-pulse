@@ -79,7 +79,7 @@ export function handle(store: Store, req: IncomingMessage, res: ServerResponse, 
       }
       case "/api/report": {
         const f = filterFrom(q, now);
-        return json(res, 200, buildReport(store, { ...f, limit: intParam(q, "limit", 20, 500), minRuns: intParam(q, "minRuns", 3, 10_000) }));
+        return json(res, 200, buildReport(store, { ...f, asOf: now.toISOString(), limit: intParam(q, "limit", 20, 500), minRuns: intParam(q, "minRuns", 3, 10_000) }));
       }
       case "/api/history":
         return json(res, 200, runHistory(db, filterFrom(q, now)));

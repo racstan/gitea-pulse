@@ -3,12 +3,12 @@
 // short plain text. stdout is the MCP channel, so nothing here may print to it.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import * as z from "zod";
-import { flakeHistory, jobNames, parseSince, passRates, repoSummaries, runFailure, slowJobs, slowSteps, topFailures } from "../analysis/index.js";
+import { failingSteps, flakeHistory, jobNames, lostTime, parseSince, passRates, redSpells, repoSummaries, runFailure, slowJobs, slowSteps, topFailures } from "../analysis/index.js";
 import { GiteaClient } from "../gitea/client.js";
 import { VERSION } from "../index.js";
 import type { Store } from "../store/store.js";
 import { formatProgress, syncAll } from "../sync.js";
-import { failureGroupsText, flakinessText, passRateText, reposText, runFailureText, slowestText } from "./format.js";
+import { failureGroupsText, flakinessText, passRateText, reposText, runFailureText, slowestText, timeLostText } from "./format.js";
 
 export interface McpOptions {
   env?: Record<string, string | undefined>;
@@ -129,12 +129,12 @@ export function createMcpServer(store: Store, opts: McpOptions = {}): McpServer 
     "slowest",
     {
       title: "Slowest jobs and steps",
-      description: "The slowest jobs and steps of a repo with p50, p95 and trend. Call it when CI feels slow or before optimising a pipeline.",
+      description: "The slowest jobs and steps of a repo with p50, p95 and a trend (last 14 days' median vs the 14 before, shown only with 5+ runs in each). Call it when CI feels slow or before optimising a pipeline.",
       inputSchema: { repo: repoArg, since: sinceArg, limit: limitArg },
     },
     tool(({ repo, since: s, limit }: { repo: string; since?: string | undefined; limit?: number | undefined }) => {
       needRepo(repo);
-      const f = { repo, since: since(s) };
+      const f = { repo, since: since(s), asOf: now().toISOString() };
       return slowestText(repo, slowJobs(db, f), slowSteps(db, f), limit ?? 5, f.since);
     }),
   );
@@ -143,13 +143,13 @@ export function createMcpServer(store: Store, opts: McpOptions = {}): McpServer 
     "failure_groups",
     {
       title: "Top failure causes",
-      description: "The most common failure causes (grouped by error lines) with count, repos, jobs and a sample. Call it to see what breaks CI most.",
+      description: "The steps that fail most and the most common failure causes (grouped by error lines) with count, repos, jobs and a sample. Call it to see what breaks CI most.",
       inputSchema: { repo: repoArg.optional(), since: sinceArg, limit: limitArg },
     },
     tool(({ repo, since: s, limit }: { repo?: string | undefined; since?: string | undefined; limit?: number | undefined }) => {
       if (repo) needRepo(repo);
       const f = { repo, since: since(s) };
-      return failureGroupsText(topFailures(db, f), limit ?? 5, scopeText(repo, f.since));
+      return failureGroupsText(topFailures(db, f), limit ?? 5, scopeText(repo, f.since), failingSteps(db, f));
     }),
   );
 
@@ -157,13 +157,27 @@ export function createMcpServer(store: Store, opts: McpOptions = {}): McpServer 
     "pass_rate",
     {
       title: "Pass rate",
-      description: "Run pass rate per repo, with the weakest branches and workflows. Call it to judge how healthy CI is.",
+      description: "Run pass rate per repo, whether the default branch is red now and how long it stayed red, and the weakest branches and workflows. Call it to judge how healthy CI is.",
       inputSchema: { repo: repoArg.optional(), since: sinceArg },
     },
     tool(({ repo, since: s }: { repo?: string | undefined; since?: string | undefined }) => {
       if (repo) needRepo(repo);
       const f = { repo, since: since(s) };
-      return passRateText(passRates(db, f), scopeText(repo, f.since));
+      return passRateText(passRates(db, f), scopeText(repo, f.since), 5, redSpells(db, { ...f, asOf: now().toISOString() }));
+    }),
+  );
+
+  server.registerTool(
+    "time_lost",
+    {
+      title: "Runner time lost",
+      description: "Runner time spent on failed jobs and on attempts a re-run replaced, per repo and job. Call it to see what failures and flaky re-runs cost.",
+      inputSchema: { repo: repoArg.optional(), since: sinceArg, limit: limitArg },
+    },
+    tool(({ repo, since: s, limit }: { repo?: string | undefined; since?: string | undefined; limit?: number | undefined }) => {
+      if (repo) needRepo(repo);
+      const f = { repo, since: since(s) };
+      return timeLostText(lostTime(db, f), scopeText(repo, f.since), limit ?? 5);
     }),
   );
 

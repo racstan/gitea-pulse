@@ -11,7 +11,7 @@
 
 ## Tools
 
-`run_failure` {repo, run (number or Gitea run URL), attempt?}, `job_flakiness` {repo, job, workflow?}, `slowest` {repo, since?, limit?}, `failure_groups` {repo?, since?, limit?}, `pass_rate` {repo?, since?}, `repos` {}, `sync_repo` {repo, full?}. `sync_repo` reads `GITEA_URL` (default `http://localhost:3000`) and `GITEA_TOKEN` from the server's environment.
+`run_failure` {repo, run (number or Gitea run URL), attempt?}, `job_flakiness` {repo, job, workflow?}, `slowest` {repo, since?, limit?}, `failure_groups` {repo?, since?, limit?} (the steps that fail most first, then failure groups), `pass_rate` {repo?, since?} (with the default branch's red spells, red now first), `time_lost` {repo?, since?, limit?}, `repos` {}, `sync_repo` {repo, full?}. `sync_repo` reads `GITEA_URL` (default `http://localhost:3000`) and `GITEA_TOKEN` from the server's environment.
 
 `run` is matched against the run number the Gitea UI shows first, then the run id. A URL is read by its `/runs/<n>` part.
 

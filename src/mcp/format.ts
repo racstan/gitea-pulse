@@ -1,6 +1,6 @@
 // Turns analysis data into the short plain text the MCP tools answer with: a heading or verdict
 // first, then compact lines. This is the only place that words MCP answers.
-import type { FailureGroup, FlakeHistory, PassRate, PassRates, RepoSummary, RunFailure, SlowJob, SlowStep } from "../analysis/index.js";
+import type { BranchHealth, FailingStep, FailureGroup, FlakeHistory, LostTimeReport, PassRate, PassRates, RepoSummary, RunFailure, SlowJob, SlowStep } from "../analysis/index.js";
 
 /** No answer is longer than this many lines. */
 export const MAX_LINES = 25;
@@ -13,6 +13,7 @@ export function duration(seconds: number | null | undefined): string {
   const s = Math.round(seconds);
   if (s < 60) return `${s}s`;
   if (s < 3600) return `${Math.floor(s / 60)}m${String(s % 60).padStart(2, "0")}s`;
+  if (s >= 2 * 86400) return `${Math.floor(s / 86400)}d${String(Math.floor((s % 86400) / 3600)).padStart(2, "0")}h`;
   return `${Math.floor(s / 3600)}h${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}m`;
 }
 
@@ -21,7 +22,8 @@ export const day = (iso: string | null | undefined): string => (iso ? iso.slice(
 
 const plural = (n: number, word: string) => `${n} ${n === 1 ? word : word.endsWith("y") ? `${word.slice(0, -1)}ies` : `${word}s`}`;
 const pct = (x: number) => `${Math.round(x * 1000) / 10}%`;
-const trend = (p: number | null) => (p === null ? "" : `, trend ${p > 0 ? "+" : ""}${p}%`);
+/** Last 14 days' median against the 14 before; nothing when either window had under 5 runs. */
+const trend = (p: number | null) => (p === null ? "" : `, ${p > 0 ? "+" : ""}${p}% vs the 14 days before`);
 const short = (sha: string | null) => (sha ? sha.slice(0, 7) : "?");
 const clip = (s: string, n = 140) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
@@ -97,8 +99,10 @@ export function slowestText(repo: string, jobs: SlowJob[], steps: SlowStep[], li
   return finish(lines);
 }
 
-export function failureGroupsText(groups: FailureGroup[], limit: number, scope: string): string {
-  if (groups.length === 0) return `No failed jobs with a stored log${scope}. ${SYNC_HINT}`;
+export function failureGroupsText(groups: FailureGroup[], limit: number, scope: string, steps: FailingStep[] = []): string {
+  if (groups.length === 0 && steps.length === 0) return `No failed jobs with a stored log${scope}. ${SYNC_HINT}`;
+  const stepLines = steps.length ? ["Steps that fail most (first failed step of its job):", ...capped(steps, Math.min(limit, 3), (s) => `- ${s.job} / ${s.step}${scope.includes(" in ") ? "" : ` (${s.repo})`}: ${s.failures} of ${plural(s.runs, "run")} (${pct(s.rate)}); last ${day(s.lastFailedAt)}`)] : [];
+  if (groups.length === 0) return finish([`No failed jobs with a stored log${scope}.`, ...stepLines]);
   const top = groups[0]!;
   const lines = [`${plural(groups.length, "failure group")}${scope}; top: ${top.count}× in ${plural(top.repos.length, "repo")}`];
   groups.slice(0, limit).forEach((g, i) => {
@@ -106,12 +110,16 @@ export function failureGroupsText(groups: FailureGroup[], limit: number, scope: 
     lines.push(`   ${clip(g.sample[0] ?? "(no error line; grouped by failed step)")}`);
   });
   if (groups.length > limit) lines.push(`… ${groups.length - limit} more`);
-  return finish(lines);
+  // Steps go first so the line cap trims failure groups, not them.
+  return finish([lines[0]!, ...stepLines, ...lines.slice(1)]);
 }
 
 const rateLine = (label: string, p: PassRate) => `- ${label}: ${p.passRate === null ? "n/a" : pct(p.passRate)} (${p.success} passed, ${p.failure} failed${p.cancelled ? `, ${p.cancelled} cancelled` : ""})`;
 
-export function passRateText(p: PassRates, scope: string, limit = 5): string {
+const redLine = (b: BranchHealth, withRepo: boolean) =>
+  `- ${withRepo ? `${b.repo} ` : ""}${b.workflow} on ${b.branch}: ${b.open ? `RED for ${duration(b.open.seconds)} (since ${day(b.open.from)}, ${plural(b.open.runs, "failed run")}, last ${day(b.open.lastFailedAt)})` : "green"}; ${plural(b.spells, "red spell")}${b.medianSeconds === null ? "" : `, median ${duration(b.medianSeconds)}, longest ${duration(b.longestSeconds)}`}`;
+
+export function passRateText(p: PassRates, scope: string, limit = 5, red: BranchHealth[] = []): string {
   if (p.byRepo.length === 0) return `No completed runs${scope}. ${SYNC_HINT}`;
   const worst = p.byRepo[0]!;
   const lines = [`Pass rate${scope}: lowest ${worst.repo} at ${worst.passRate === null ? "n/a" : pct(worst.passRate)}`];
@@ -121,9 +129,29 @@ export function passRateText(p: PassRates, scope: string, limit = 5): string {
     lines.push("Branches (lowest first):");
     lines.push(...capped(p.byBranch, limit, (r) => rateLine(`${r.repo} ${r.branch}`, r)));
   }
+  if (red.length) {
+    lines.splice(1, 0, "Default branch (red now first):", ...capped(red, Math.min(limit, 3), (b) => redLine(b, !scope.includes(" in "))));
+  }
   if (p.byWorkflow.length) {
     lines.push("Workflows (lowest first):");
     lines.push(...capped(p.byWorkflow, limit, (r) => rateLine(`${r.repo} ${r.workflow}`, r)));
+  }
+  return finish(lines);
+}
+
+export function timeLostText(l: LostTimeReport, scope: string, limit = 5): string {
+  const o = l.overall;
+  if (o.jobSeconds === 0) return `No finished jobs${scope}. ${SYNC_HINT}`;
+  const lines = [
+    `Runner time lost${scope}: ${duration(o.lostSeconds)} of ${duration(o.jobSeconds)} (${pct(o.share ?? 0)}) — ${duration(o.failedSeconds)} on failed jobs, ${duration(o.supersededSeconds)} on attempts a re-run replaced`,
+  ];
+  if (l.byRepo.length > 1) {
+    lines.push("Repos (most lost first):");
+    lines.push(...capped(l.byRepo.filter((r) => r.lostSeconds > 0), limit, (r) => `- ${r.repo}: ${duration(r.lostSeconds)} (${pct(r.share ?? 0)}), failed ${duration(r.failedSeconds)}, re-runs ${duration(r.supersededSeconds)}`));
+  }
+  if (l.byJob.length) {
+    lines.push("Jobs (most lost first):");
+    lines.push(...capped(l.byJob, limit, (j) => `- ${j.job}${l.byRepo.length > 1 ? ` (${j.repo})` : ""}: ${duration(j.lostSeconds)}, failed ${duration(j.failedSeconds)}, re-runs ${duration(j.supersededSeconds)}${j.flakes ? `, flaky on ${plural(j.flakes, "commit")}` : ""}`));
   }
   return finish(lines);
 }
