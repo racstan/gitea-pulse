@@ -28,6 +28,14 @@ GITEA_URL=http://localhost:3000 GITEA_TOKEN=... node dist/cli.js sync --repo own
 node dist/cli.js serve
 ```
 
+## The README's pictures and the demo video
+
+They come from made-up sample history (`scripts/demo-data.mjs`: ten weeks of runs for `demo/web-shop`, `demo/api` and `demo/docs-site`), never from a real Gitea. `scripts/demo.mjs` syncs it through a fake Gitea, films the CLI, the dashboard and an agent using the MCP server in headless Chrome, and writes the GIFs and screenshots to `docs/media/`, plus `gitea-pulse-demo.mp4`, which is kept out of git. It needs playwright-core, Chrome and ffmpeg; see the top of the script:
+
+```bash
+npm run build && CHROME="C:/Program Files/Google/Chrome/Application/chrome.exe" node scripts/demo.mjs
+```
+
 ## Releasing
 
 Releases publish themselves from GitHub Actions ([release.yml](.github/workflows/release.yml)). Bump the version (here `0.2.0`) in `package.json` and `server.json` (its `version` and the npm package's `version`), add a `CHANGELOG.md` entry, commit, then tag and push:

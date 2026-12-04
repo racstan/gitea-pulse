@@ -8,3 +8,6 @@ dist/
 *.sqlite
 *.sqlite-*
 *.db
+
+# The full demo video (scripts/demo.mjs); it is uploaded, not kept in git
+docs/media/*.mp4
