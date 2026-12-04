@@ -1,6 +1,7 @@
 {
   "name": "gitea-pulse",
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "mcpName": "io.github.racstan/gitea-pulse",
   "description": "Insights into Gitea Actions CI: flaky jobs, slow steps, failure causes, pass rates and runner load, from the CLI, a local dashboard or an MCP server.",
   "author": "Rachit Asthana",
   "repository": {
@@ -21,7 +22,8 @@
     "dist",
     "dashboard",
     "README.md",
-    "LICENSE.md"
+    "LICENSE.md",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=22.13"

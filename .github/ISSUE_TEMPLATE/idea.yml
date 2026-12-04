@@ -1,0 +1,16 @@
+name: Suggest an idea or share feedback
+description: Something that would make gitea-pulse work better for you, or anything you'd like to tell us.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea or feedback
+      description: What would help, and what were you trying to find out about your CI when you thought of it?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: gitea-pulse version
+      placeholder: "The number gitea-pulse --version prints"

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.racstan/gitea-pulse",
+  "title": "gitea-pulse",
+  "description": "Gitea Actions CI insights for agents: why a run failed, flaky jobs, slow steps, common failures.",
+  "repository": {
+    "url": "https://github.com/racstan/gitea-pulse",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/racstan/gitea-pulse#readme",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "gitea-pulse",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "named",
+          "name": "--db",
+          "description": "Absolute path of the SQLite file to read and fill (default ./gitea-pulse.sqlite in the working folder).",
+          "format": "filepath",
+          "isRequired": false
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "GITEA_URL",
+          "description": "Your Gitea's root URL, such as https://gitea.example.com (default http://localhost:3000).",
+          "isRequired": false
+        },
+        {
+          "name": "GITEA_TOKEN",
+          "description": "A Gitea access token with read access to repositories, used by the sync_repo tool.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

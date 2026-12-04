@@ -1,0 +1,58 @@
+name: Report a problem
+description: Something in gitea-pulse doesn't work, or setting it up went wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. A few details below make it much quicker to fix.
+        **Never paste your Gitea token**, and check that logs or error lines don't hold anything private.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Paste any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      description: The commands you ran, if you know them.
+      placeholder: |
+        1. npx gitea-pulse sync --repo owner/name
+        2. npx gitea-pulse report
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: gitea-pulse version
+      placeholder: "The number gitea-pulse --version prints"
+    validations:
+      required: true
+  - type: input
+    id: gitea
+    attributes:
+      label: Gitea version
+      description: Shown at the bottom of your Gitea's pages, or at /api/v1/version.
+      placeholder: "1.25.1"
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and Node.js version
+      placeholder: "Windows 11 · Node 22.13.0"
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      multiple: true
+      options:
+        - sync
+        - report
+        - serve (the dashboard)
+        - mcp (the MCP server)
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots, or the output of the command with the problem.
