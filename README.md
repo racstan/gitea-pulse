@@ -15,7 +15,7 @@
 
 <p align="center"><b>Free for personal use.</b> Using it in a business, or selling, hosting or building a product on it, needs a license from the author, which may come with a fee that we agree on together: <a href="https://github.com/racstan/gitea-pulse/issues/new?template=commercial_license.yml">ask for one</a>.</p>
 
-> **Status:** early work, not on npm yet. The `sync` and `report` commands are being built first.
+> **Status:** early work, not on npm yet. The `sync` and `report` commands work; the dashboard and MCP server come next.
 
 ## Three ways to use it
 
@@ -30,9 +30,20 @@ You need Node.js 22.13 or later (gitea-pulse uses Node's built-in SQLite, so the
 ```sh
 export GITEA_URL=http://localhost:3000
 export GITEA_TOKEN=...            # a token with read access to repositories
-npx gitea-pulse sync
-npx gitea-pulse report
+npx gitea-pulse sync              # every repository the token can see; stores history in ./gitea-pulse.sqlite
+npx gitea-pulse report            # flaky jobs, slow steps, failure causes, pass rates, queue wait, runner load
 ```
+
+Useful options (see `gitea-pulse --help`):
+
+```sh
+npx gitea-pulse sync --repo owner/name        # one repository
+npx gitea-pulse report --repo owner/name --since 30d --limit 5
+npx gitea-pulse report --json                 # the same data for scripts
+npx gitea-pulse report --db other.sqlite      # use another database file
+```
+
+The first sync reads all history (a few hundred runs take about a minute; requests are spaced out on purpose). After that a sync only fetches what is new, so run it as often as you like, for example from cron. The token is only sent to your Gitea and is never printed.
 
 ## How it works
 
