@@ -15,13 +15,13 @@
 
 <p align="center"><b>Free for personal use.</b> Using it in a business, or selling, hosting or building a product on it, needs a license from the author, which may come with a fee that we agree on together: <a href="https://github.com/racstan/gitea-pulse/issues/new?template=commercial_license.yml">ask for one</a>.</p>
 
-> **Status:** early work, not on npm yet. The `sync`, `report` and `serve` commands work; the MCP server comes next.
+> **Status:** early work, not on npm yet. The `sync`, `report`, `serve` and `mcp` commands work.
 
 ## Three ways to use it
 
 - **CLI:** `gitea-pulse sync` pulls history; `gitea-pulse report` prints flaky jobs, slowest jobs and steps with their trend, top failure causes, pass rate per repo, branch and workflow, queue wait and runner load.
 - **Local dashboard:** `gitea-pulse serve` shows charts per repo, failure groups and runner usage in your browser.
-- **MCP server** (planned): lets an AI agent ask "why did run X fail?" or "is job Y flaky?" before it re-runs CI.
+- **MCP server:** `gitea-pulse mcp` lets an AI agent ask "why did run X fail?" or "is job Y flaky?" before it re-runs CI. See [Use it from Claude Code](#use-it-from-claude-code).
 
 ## Getting started
 
@@ -48,6 +48,30 @@ npx gitea-pulse serve --port 5000             # dashboard on another port
 The dashboard only listens on your own computer (127.0.0.1) unless you pass `--host`; it has no login, so don't expose it to a network you don't trust. Pick a repository and a time range at the top; the address keeps them, so you can bookmark a view.
 
 The first sync reads all history (a few hundred runs take about a minute; requests are spaced out on purpose). After that a sync only fetches what is new, so run it as often as you like, for example from cron. The token is only sent to your Gitea and is never printed.
+
+## Use it from Claude Code
+
+`gitea-pulse mcp` is an MCP server on stdio. It reads the same SQLite file as `sync` and `report`, so an agent can check whether a failure is flaky or already known before it hits re-run.
+
+```sh
+claude mcp add gitea-pulse -e GITEA_URL=http://localhost:3000 -e GITEA_TOKEN=... -- npx -y gitea-pulse mcp --db /absolute/path/gitea-pulse.sqlite
+# or from a local build:
+claude mcp add gitea-pulse -e GITEA_URL=http://localhost:3000 -e GITEA_TOKEN=... -- node /path/to/gitea-pulse/dist/cli.js mcp --db /absolute/path/gitea-pulse.sqlite
+```
+
+Use an absolute `--db` path (the agent's working folder is not yours). The file is created if missing, and the agent can fill it with `sync_repo`. The token is only read from the environment and never printed.
+
+Tools:
+
+- `run_failure`: why a run failed (failed jobs and steps, error lines, seen elsewhere, flaky?). Takes a run number or a run URL.
+- `job_flakiness`: is a job flaky, with its last flakes.
+- `slowest`: slowest jobs and steps with p50, p95 and trend.
+- `failure_groups`: the most common failure causes.
+- `pass_rate`: pass rate per repo, weakest branches and workflows.
+- `repos`: stored repositories, run counts and last sync.
+- `sync_repo`: pull the latest runs of one repo so answers are fresh.
+
+Try asking: "Why did run 262 in demo/app fail? Should I re-run it?", "Is the Embedder job flaky?", "What are the three most common CI failures this month?", "What got slower in demo/app?"
 
 ## How it works
 

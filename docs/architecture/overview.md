@@ -1,14 +1,15 @@
 # Architecture overview
 
-- `src/cli.ts`: the `gitea-pulse` command (`sync`, `report`, `serve`; later mcp, digest). Parses flags, wires the pieces, returns an exit code. `main(argv, out, deps)` takes injected env, fetch and clock so tests run it without a network.
+- `src/cli.ts`: the `gitea-pulse` command (`sync`, `report`, `serve`; `mcp`; later digest). Parses flags, wires the pieces, returns an exit code. `main(argv, out, deps)` takes injected env, fetch and clock so tests run it without a network.
 - `src/gitea/`: Gitea API client (token header, pagination, retry with backoff, minimum request gap) and the response types.
 - `src/store/`: SQLite through `node:sqlite` (`sqlite.ts` loads it without the ExperimentalWarning), migrations in `schema.ts` (tracked by `PRAGMA user_version`), typed upserts in `store.ts`.
 - `src/sync.ts`: incremental sync, high-water mark per repo. See [sync.md](sync.md).
 - `src/analysis/`: pure functions over the store's database that return plain data (flaky, slowness, failure signatures, pass rate, queue wait, runner load). `buildReport` in `analysis/index.ts` bundles them. See [analysis.md](analysis.md).
 - `src/report.ts`: turns the plain report data into aligned terminal text. The only place that formats for the terminal.
+- `src/mcp/`: `gitea-pulse mcp`, a stdio MCP server that answers CI questions as short text. See [mcp.md](mcp.md).
 - `src/server/` and `dashboard/`: `gitea-pulse serve`, a local web page over JSON endpoints. See [dashboard.md](dashboard.md).
 
-The dashboard (and later the MCP server and digest) call `buildReport` or the single analyses and format or serve the data themselves.
+The dashboard and the MCP server (and later the digest) call `buildReport` or the single analyses and format or serve the data themselves.
 
 ## Tests
 

@@ -17,6 +17,7 @@ Usage:
   gitea-pulse sync [options]      Pull run and job history from the Gitea API into a local SQLite file
   gitea-pulse report [options]    Print flaky jobs, slow steps, failure causes, pass rates and runner load
   gitea-pulse serve [options]     Open a local dashboard with charts per repo, failure groups and runner usage
+  gitea-pulse mcp [--db <file>]   Run an MCP server on stdio so an AI agent can ask about CI before re-running it
 
 Options for all:
   --db <file>       SQLite file to use (default ./gitea-pulse.sqlite)
@@ -166,6 +167,27 @@ export async function main(argv: string[], out: (text: string) => void = (t) => 
         await stopped;
         process.off("SIGINT", stop);
         store.close();
+        return 0;
+      }
+      case "mcp": {
+        // stdout is the MCP channel: nothing but protocol messages may be written to it.
+        const { StdioServerTransport } = await import("@modelcontextprotocol/sdk/server/stdio.js");
+        const { createMcpServer } = await import("./mcp/server.js");
+        const store = new Store(dbPath);
+        const server = createMcpServer(store, { env, fetch: deps.fetch, now: deps.now, minGapMs: deps.minGapMs });
+        const closed = new Promise<void>((resolve) => {
+          server.server.onclose = () => resolve();
+          // The stdio transport does not notice the client going away; stdin ending is the signal.
+          process.stdin.once("end", resolve);
+          process.stdin.once("close", resolve);
+        });
+        try {
+          await server.connect(new StdioServerTransport());
+          await closed;
+          await server.close();
+        } finally {
+          store.close();
+        }
         return 0;
       }
       default:

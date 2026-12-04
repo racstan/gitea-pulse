@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildReport, flakyJobs, intervalUnion, signatureOf, parseSince, passRates, percentile, queueWait, runnerLoad, slowJobs, slowSteps, topFailures, weekStart } from "../src/analysis/index.js";
+import { buildReport, flakeHistory, flakyJobs, runFailure, intervalUnion, signatureOf, parseSince, passRates, percentile, queueWait, runnerLoad, slowJobs, slowSteps, topFailures, weekStart } from "../src/analysis/index.js";
 import { GiteaClient } from "../src/gitea/client.js";
 import type { ApiJob, ApiRun } from "../src/gitea/types.js";
 import { Store } from "../src/store/store.js";
@@ -230,5 +230,62 @@ describe("buildReport on the recorded fixtures", () => {
     expect(report.passRate.byRepo[0]!.repo).toBe("demo/app");
     expect(report.queue.overall.n).toBeGreaterThan(0);
     expect(report.runners.perRunner.length).toBeGreaterThan(0);
+  });
+});
+
+describe("flake history", () => {
+  it("counts commits and flakes for one job and lists the latest flakes with run numbers", () => {
+    const s = new Store();
+    for (let i = 1; i <= 7; i++) {
+      const bad = run({ id: i * 10, run_number: i, head_sha: `c${i}`, conclusion: "failure", created_at: `2026-03-0${i}T10:00:00Z` });
+      const good = run({ id: i * 10 + 1, run_number: i + 100, head_sha: `c${i}` });
+      put(s, "o/r", bad, [job(bad, { conclusion: "failure", started_at: `2026-03-0${i}T10:00:10Z` })]);
+      put(s, "o/r", good, [job(good)]);
+    }
+    const ok = run({ id: 500, run_number: 500, head_sha: "z" });
+    put(s, "o/r", ok, [job(ok)]);
+    const h = flakeHistory(s.db, { repo: "o/r", job: "build" });
+    expect(h).toMatchObject({ commits: 8, flakes: 7, rate: 0.875, workflow: null });
+    expect(h.recent).toHaveLength(5);
+    expect(h.recent[0]).toMatchObject({ sha: "c7", failedRun: 7, passedRun: 107 });
+    expect(flakeHistory(s.db, { repo: "o/r", job: "build", workflow: "other.yml" }).commits).toBe(0);
+    expect(flakeHistory(s.db, { repo: "o/r", job: "nope" })).toMatchObject({ commits: 0, flakes: 0, rate: 0, recent: [] });
+  });
+});
+
+describe("runFailure", () => {
+  it("explains a failed run: steps, signature, sample, and where else it was seen", () => {
+    const s = new Store();
+    const specs: Array<[string, number, string]> = [["o/a", 1, "2026-03-02T10:00:00Z"], ["o/b", 2, "2026-03-03T10:00:00Z"], ["o/a", 3, "2026-03-04T10:00:00Z"]];
+    for (const [repo, i, at] of specs) {
+      const r = run({ id: 1000 + i, run_number: i, conclusion: "failure", head_sha: `s${i}` });
+      const j = job(r, { conclusion: "failure", started_at: at, steps: [{ name: "Test", number: 1, status: "completed", conclusion: "failure", started_at: at, completed_at: at }] });
+      put(s, repo, r, [j, job(r, { name: "lint" })]);
+      s.saveFailure(j.id, repo, "x", ["Error: boom", "second line"]);
+    }
+    const f = runFailure(s.db, "o/a", 3)!;
+    expect(f).toMatchObject({ repo: "o/a", runNumber: 3, runId: 1003, attempt: 1, conclusion: "failure", sha: "s3" });
+    expect(f.jobs.map((j) => [j.name, j.conclusion])).toEqual([["build", "failure"], ["lint", "success"]]);
+    const [b] = f.failedJobs;
+    expect(b).toMatchObject({ job: "build", failedSteps: ["Test"], sample: ["Error: boom", "second line"], passedLaterOnSameCommit: false });
+    expect(b!.signature).toBe(signatureOf(["Error: boom", "second line"]));
+    expect(b!.elsewhere).toMatchObject({ count: 2, repos: ["o/b", "o/a"], jobs: ["build"], lastSeen: "2026-03-03T10:00:00Z" });
+    expect(b!.elsewhere!.runs).toEqual([{ repo: "o/b", runNumber: 2 }, { repo: "o/a", runNumber: 1 }]);
+    // The run id works when no run has that number, and unknown runs give null.
+    expect(runFailure(s.db, "o/a", 1003)?.runNumber).toBe(3);
+    expect(runFailure(s.db, "o/a", 999)).toBeNull();
+    expect(runFailure(s.db, "o/a", 3, 2)).toBeNull();
+  });
+
+  it("uses the latest attempt by default and flags a job that passed later on the same commit", () => {
+    const s = new Store();
+    const a1 = run({ id: 7, run_number: 7, head_sha: "H", conclusion: "failure" });
+    const a2 = run({ id: 7, run_number: 7, run_attempt: 2, head_sha: "H" });
+    put(s, "o/r", a1, [job(a1, { conclusion: "failure" })]);
+    put(s, "o/r", a2, [job(a2)]);
+    expect(runFailure(s.db, "o/r", 7)).toMatchObject({ attempt: 2, latestAttempt: 2, conclusion: "success", failedJobs: [] });
+    const first = runFailure(s.db, "o/r", 7, 1)!;
+    expect(first.attempt).toBe(1);
+    expect(first.failedJobs[0]).toMatchObject({ job: "build", passedLaterOnSameCommit: true, signature: null, elsewhere: null, flake: { commits: 1, flakes: 1, rate: 1 } });
   });
 });

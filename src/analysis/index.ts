@@ -14,6 +14,7 @@ export * from "./flaky.js";
 export * from "./history.js";
 export * from "./passrate.js";
 export * from "./queue.js";
+export * from "./runs.js";
 export * from "./signature.js";
 export * from "./slowness.js";
 
