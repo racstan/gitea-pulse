@@ -10,18 +10,38 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/gitea-pulse"><img src="https://img.shields.io/npm/v/gitea-pulse" alt="npm"></a>
   <a href="https://github.com/racstan/gitea-pulse/actions/workflows/test.yml"><img src="https://github.com/racstan/gitea-pulse/actions/workflows/test.yml/badge.svg" alt="Test"></a>
+  <img src="https://img.shields.io/node/v/gitea-pulse" alt="Node.js version">
+  <a href="#use-it-from-an-ai-agent-mcp"><img src="https://img.shields.io/badge/MCP-server-8A2BE2" alt="MCP server"></a>
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue" alt="License: PolyForm Noncommercial 1.0.0"></a>
 </p>
 
 <p align="center"><b>Free for personal use.</b> Using it in a business, or selling, hosting or building a product on it, needs a license from the author, which may come with a fee that we agree on together: <a href="https://github.com/racstan/gitea-pulse/issues/new?template=commercial_license.yml">ask for one</a>.</p>
 
-> **Status:** early work, not on npm yet. The `sync`, `report`, `serve` and `mcp` commands work.
+<p align="center"><img src="https://raw.githubusercontent.com/racstan/gitea-pulse/main/docs/images/dashboard-overview.png" alt="The gitea-pulse dashboard for one repository: runs, pass rate, failed and flaky jobs, queue wait, runner time lost, and runs per week" width="900"></p>
+
+## What it tells you
+
+| Question | What gitea-pulse shows |
+| --- | --- |
+| Is this failure my change or a flaky test? | **Flaky jobs**: jobs that failed and then passed on the same commit, with how often and when last. |
+| Have we seen this error before? | **Failure groups**: failed jobs grouped by their error lines, across repos and branches, most common first. |
+| Which step breaks most? | **Steps that fail most**: the first step to fail in each failed job, against how often it ran, with its top cause. |
+| What got slower? | **Slowest jobs and steps**: median and 95th percentile, and the last 14 days against the 14 days before. |
+| How healthy is a repo? | **Pass rate** per repo, branch and workflow, and **red spells**: how often and how long the default branch stayed red. |
+| What do failures cost us? | **Runner time lost** to failed jobs and to attempts a re-run replaced. |
+| Do we need another runner? | **Queue wait** (created to started) and **runner usage**: busy time, job time and the most jobs at once. |
+
+<p align="center"><img src="https://raw.githubusercontent.com/racstan/gitea-pulse/main/docs/images/dashboard-failures.png" alt="Steps that fail most, with their top cause, and failure groups with the error lines they share" width="900"></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/racstan/gitea-pulse/main/docs/images/dashboard-runners.png" alt="Runner time lost per job, and runner usage with busy hours per day" width="900"></p>
+
+<sub>The screenshots show the sample data from the test suite (`demo/app`).</sub>
 
 ## Three ways to use it
 
 - **CLI:** `gitea-pulse sync` pulls history; `gitea-pulse report` prints flaky jobs, slowest jobs and steps with their trend, top failure causes, the steps that fail most, pass rate per repo, branch and workflow, how long the default branch stayed red, runner time lost to failures and re-runs, queue wait and runner load.
 - **Local dashboard:** `gitea-pulse serve` shows charts per repo, failure groups, the steps that fail most, red spells, time lost and runner usage in your browser.
-- **MCP server:** `gitea-pulse mcp` lets an AI agent ask "why did run X fail?" or "is job Y flaky?" before it re-runs CI. See [Use it from Claude Code](#use-it-from-claude-code).
+- **MCP server:** `gitea-pulse mcp` lets an AI agent ask "why did run X fail?" or "is job Y flaky?" before it re-runs CI. See [Use it from an AI agent](#use-it-from-an-ai-agent-mcp).
 
 ## Getting started
 
@@ -49,15 +69,31 @@ The dashboard only listens on your own computer (127.0.0.1) unless you pass `--h
 
 The first sync reads all history (a few hundred runs take about a minute; requests are spaced out on purpose). After that a sync only fetches what is new, so run it as often as you like, for example from cron. The token is only sent to your Gitea and is never printed.
 
-## Use it from Claude Code
+## Use it from an AI agent (MCP)
 
 `gitea-pulse mcp` is an MCP server on stdio. It reads the same SQLite file as `sync` and `report`, so an agent can check whether a failure is flaky or already known before it hits re-run.
 
+**Claude Code:**
+
 ```sh
 claude mcp add gitea-pulse -e GITEA_URL=http://localhost:3000 -e GITEA_TOKEN=... -- npx -y gitea-pulse mcp --db /absolute/path/gitea-pulse.sqlite
-# or from a local build:
-claude mcp add gitea-pulse -e GITEA_URL=http://localhost:3000 -e GITEA_TOKEN=... -- node /path/to/gitea-pulse/dist/cli.js mcp --db /absolute/path/gitea-pulse.sqlite
 ```
+
+**Claude Desktop, Cursor, VS Code, Windsurf and other MCP apps:** add this to the app's MCP settings (`claude_desktop_config.json`, `.cursor/mcp.json`, and so on; VS Code calls the top key `servers`):
+
+```json
+{
+  "mcpServers": {
+    "gitea-pulse": {
+      "command": "npx",
+      "args": ["-y", "gitea-pulse", "mcp", "--db", "/absolute/path/gitea-pulse.sqlite"],
+      "env": { "GITEA_URL": "http://localhost:3000", "GITEA_TOKEN": "..." }
+    }
+  }
+}
+```
+
+gitea-pulse is also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.racstan/gitea-pulse`.
 
 Use an absolute `--db` path (the agent's working folder is not yours). The file is created if missing, and the agent can fill it with `sync_repo`. The token is only read from the environment and never printed.
 
