@@ -46,7 +46,7 @@ function cleanLines(log: string): string[] {
 
 /**
  * Picks the lines that explain a failure: the first few lines that look like errors, skipping the
- * runner's own wrapper lines. With none, the last few non-empty lines before the failure marker.
+ * runner's own wrapper lines. With none, the name of the failed step, else the last few non-empty lines.
  */
 export function extractErrorLines(log: string, max = 3): string[] {
   const lines = cleanLines(log);
@@ -63,6 +63,9 @@ export function extractErrorLines(log: string, max = 3): string[] {
     if (errors.length === max) break;
   }
   if (errors.length > 0) return errors;
+  // No error-looking line: name the failed step, which is stable across runs, else use the tail.
+  const step = marker === -1 ? undefined : lines[marker]!.match(/Failure - (?:Main )?(.+)$/)?.[1];
+  if (step) return [`Step failed: ${step.trim()}`];
   const before = marker === -1 ? lines : lines.slice(0, marker);
   return before.filter((l) => !WRAPPER_LINE.test(l)).slice(-max).map((l) => l.trim());
 }
