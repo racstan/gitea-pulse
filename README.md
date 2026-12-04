@@ -121,6 +121,10 @@ Try asking: "Why did run 262 in demo/app fail? Should I re-run it?", "Is the Emb
 - **Runner usage:** busy time is wall-clock time with at least one job running, so jobs running side by side count once; job time adds them all up.
 - **Sync is incremental:** it remembers how far it got per repository and stays well under the API's rate limits.
 
+## Support
+
+If gitea-pulse saves you time, you can support it through [GitHub Sponsors](https://github.com/sponsors/racstan) or [Buy Me a Coffee](https://buymeacoffee.com/rachitasthana).
+
 ## License
 
 [PolyForm Noncommercial 1.0.0](LICENSE.md). Free for personal and other noncommercial use; for anything else, [ask for a commercial license](https://github.com/racstan/gitea-pulse/issues/new?template=commercial_license.yml).
