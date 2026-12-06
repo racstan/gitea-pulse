@@ -57,6 +57,16 @@ npx gitea-pulse report            # flaky jobs, slow steps, failure causes, pass
 npx gitea-pulse serve             # the same as a local web page at http://127.0.0.1:41873/
 ```
 
+No Node.js? Use the Python package, which brings its own: `uvx gitea-pulse sync` (or `pipx install gitea-pulse`), with the same commands. Or use Docker (history is kept in the `gitea-pulse-data` volume; inside a container `localhost` is the container, so give your Gitea's real address, `host.docker.internal` for one on this computer):
+
+```sh
+docker run --rm -v gitea-pulse-data:/data -e GITEA_URL=http://host.docker.internal:3000 -e GITEA_TOKEN=... rachitasthana/gitea-pulse sync
+docker run --rm -v gitea-pulse-data:/data rachitasthana/gitea-pulse report
+docker run --rm -v gitea-pulse-data:/data -p 127.0.0.1:41873:41873 rachitasthana/gitea-pulse    # the dashboard, at http://localhost:41873
+```
+
+The dashboard has no login, so publish its port on `127.0.0.1` only, as above. For an MCP app, run the image with `mcp` as its argument: `docker run -i --rm -v gitea-pulse-data:/data ... rachitasthana/gitea-pulse mcp`.
+
 Useful options (see `gitea-pulse --help`):
 
 ```sh

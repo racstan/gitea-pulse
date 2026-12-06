@@ -11,3 +11,10 @@ dist/
 
 # The full demo video (scripts/demo.mjs); it is uploaded, not kept in git
 docs/media/*.mp4
+
+# Made by npm run build:python
+python/src/gitea_pulse/app/
+python/src/gitea_pulse/_version.py
+python/LICENSE.md
+python/dist/
+__pycache__/

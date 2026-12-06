@@ -140,7 +140,8 @@ export async function main(argv: string[], out: (text: string) => void = (t) => 
         }
         const host = values.host ?? "127.0.0.1";
         const store = new Store(dbPath);
-        const server = createDashboardServer(store, { host, ...(deps.now ? { now: deps.now } : {}) });
+        const localOnly = env.GITEA_PULSE_LOCAL_ONLY === "1";
+        const server = createDashboardServer(store, { host, localOnly, ...(deps.now ? { now: deps.now } : {}) });
         try {
           await new Promise<void>((resolve, reject) => {
             server.once("error", reject);
@@ -156,7 +157,8 @@ export async function main(argv: string[], out: (text: string) => void = (t) => 
         const shownHost = host === "0.0.0.0" || host === "::" ? "localhost" : host.includes(":") ? `[${host}]` : host;
         const url = `http://${shownHost}:${typeof address === "object" && address ? address.port : port}/`;
         out(`gitea-pulse dashboard: ${url}  (reading ${dbPath}; Ctrl+C stops it)\n`);
-        if (!["127.0.0.1", "localhost", "::1"].includes(host)) out("Note: bound to a non-local address, so other computers can open this dashboard. It has no login.\n");
+        if (localOnly) out("It answers only requests that name localhost (GITEA_PULSE_LOCAL_ONLY=1).\n");
+        else if (!["127.0.0.1", "localhost", "::1"].includes(host)) out("Note: bound to a non-local address, so other computers can open this dashboard. It has no login.\n");
         const stopped = new Promise<void>((resolve) => server.once("close", () => resolve()));
         const stop = () => {
           server.close();
