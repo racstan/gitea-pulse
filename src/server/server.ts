@@ -21,6 +21,8 @@ const LOOPBACK = new Set(["127.0.0.1", "localhost", "::1", "[::1]"]);
 export interface DashboardOptions {
   /** The address the server is bound to. On a loopback address, requests must name a loopback host (stops DNS rebinding). */
   host?: string;
+  /** Answer only requests that name a loopback host, whatever the bind address (the Docker image binds 0.0.0.0 but is published on 127.0.0.1). */
+  localOnly?: boolean;
   /** Clock for "since" values like 30d; tests fix it. */
   now?: () => Date;
 }
@@ -66,7 +68,7 @@ const json = (res: ServerResponse, status: number, data: unknown) => send(res, s
 export function handle(store: Store, req: IncomingMessage, res: ServerResponse, options: DashboardOptions = {}): void {
   const now = options.now?.() ?? new Date();
   const hostHeader = (req.headers.host ?? "").replace(/:\d+$/, "").toLowerCase();
-  if (options.host && LOOPBACK.has(options.host) && !LOOPBACK.has(hostHeader)) return json(res, 403, { error: "This dashboard only answers on localhost." });
+  if ((options.localOnly || (options.host && LOOPBACK.has(options.host))) && !LOOPBACK.has(hostHeader)) return json(res, 403, { error: "This dashboard only answers on localhost." });
   if (req.method !== "GET" && req.method !== "HEAD") return json(res, 405, { error: "Only GET is supported." });
   const url = new URL(req.url ?? "/", "http://localhost");
   const q = url.searchParams;

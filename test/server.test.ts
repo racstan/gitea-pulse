@@ -94,6 +94,27 @@ describe("dashboard server on the recorded fixtures", () => {
   });
 });
 
+describe("dashboard server bound to every address inside a container", () => {
+  it("still answers only requests that name localhost when GITEA_PULSE_LOCAL_ONLY is set", async () => {
+    const { request } = await import("node:http");
+    const store = new Store();
+    const status = async (localOnly: boolean, host: string) => {
+      const server = createDashboardServer(store, { host: "0.0.0.0", localOnly });
+      await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+      const port = (server.address() as AddressInfo).port;
+      const code = await new Promise<number>((resolve) => {
+        request(`http://127.0.0.1:${port}/api/summary`, { headers: { host } }, (res) => resolve(res.statusCode ?? 0)).end();
+      });
+      await new Promise((r) => server.close(r));
+      return code;
+    };
+    expect(await status(true, "evil.example")).toBe(403);
+    expect(await status(true, "localhost:41873")).toBe(200);
+    expect(await status(false, "nas.lan:41873")).toBe(200);
+    store.close();
+  });
+});
+
 describe("history and summaries", () => {
   it("count each run once per week by its final attempt", () => {
     const s = new Store();

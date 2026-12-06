@@ -32,6 +32,7 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
+    "build:python": "npm run build && node scripts/build-python.mjs",
     "start": "node dist/cli.js",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },

@@ -1,0 +1,48 @@
+# The Python package of gitea-pulse: the same gitea-pulse as on npm, run with Node from the
+# nodejs-wheel-binaries package, so `uvx gitea-pulse` works with no Node installed.
+# Build it with `npm run build:python` from the repository's folder, never from here directly:
+# that script puts the built gitea-pulse in src/gitea_pulse/app and writes the version.
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gitea-pulse"
+dynamic = ["version"]
+description = "Insights into Gitea Actions CI: flaky jobs, slow steps, failure causes, pass rates and runner load, from the CLI, a local dashboard or an MCP server."
+readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE.md"]
+authors = [{ name = "Rachit Asthana" }]
+requires-python = ">=3.9"
+dependencies = ["nodejs-wheel-binaries>=22.13"]
+keywords = ["gitea", "gitea-actions", "ci", "flaky-tests", "mcp", "analytics"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development",
+]
+
+[project.urls]
+Homepage = "https://github.com/racstan/gitea-pulse#readme"
+Source = "https://github.com/racstan/gitea-pulse"
+Issues = "https://github.com/racstan/gitea-pulse/issues"
+Changelog = "https://github.com/racstan/gitea-pulse/blob/main/CHANGELOG.md"
+
+[project.scripts]
+gitea-pulse = "gitea_pulse:main"
+
+[tool.hatch.version]
+path = "src/gitea_pulse/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gitea_pulse"]
+# app/ and _version.py are made by the build script and kept out of git, so name them here.
+artifacts = ["src/gitea_pulse/app/**", "src/gitea_pulse/_version.py"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/gitea_pulse", "README.md", "LICENSE.md"]
+artifacts = ["src/gitea_pulse/app/**", "src/gitea_pulse/_version.py"]

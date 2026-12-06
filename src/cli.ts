@@ -140,7 +140,7 @@ export async function main(argv: string[], out: (text: string) => void = (t) => 
         }
         const host = values.host ?? "127.0.0.1";
         const store = new Store(dbPath);
-        const server = createDashboardServer(store, { host, ...(deps.now ? { now: deps.now } : {}) });
+        const server = createDashboardServer(store, { host, localOnly: env.GITEA_PULSE_LOCAL_ONLY === "1", ...(deps.now ? { now: deps.now } : {}) });
         try {
           await new Promise<void>((resolve, reject) => {
             server.once("error", reject);
